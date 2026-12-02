@@ -12,14 +12,30 @@ public class BadArgumentException extends OAIException {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * The reason why the arguments are bad.
+     */
     public enum Type {
-        INVALID, MISSING, REPEATED, ILLEGAL_SYNTAX
+        /** The request includes illegal arguments. */
+        INVALID,
+
+        /** The request is missing required arguments. */
+        MISSING,
+
+        /** The request includes a repeated argument. */
+        REPEATED,
+
+        /** Values of arguments have an illegal syntax. */
+        ILLEGAL_SYNTAX
     }
 
+    /** The reason why the arguments are bad, <code>null</code> if a custom message is used. */
     private Type type;
 
+    /** Names of the affected arguments. */
     private String[] arguments;
 
+    /** Custom error message, overrides the generated one if set. */
     private String message;
 
     @Override
@@ -27,11 +43,22 @@ public class BadArgumentException extends OAIException {
         return ErrorCode.BAD_ARGUMENT;
     }
 
+    /**
+     * Creates a new exception for the given arguments.
+     *
+     * @param type the reason why the arguments are bad
+     * @param arguments names of the affected arguments
+     */
     public BadArgumentException(Type type, String... arguments) {
         this.type = type;
         this.arguments = arguments == null ? null : arguments.clone();
     }
 
+    /**
+     * Creates a new exception with a custom error message.
+     *
+     * @param message the error message
+     */
     public BadArgumentException(String message) {
         this.message = message;
     }

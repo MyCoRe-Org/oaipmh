@@ -28,8 +28,16 @@ import org.mycore.oai.pmh.dataprovider.OAIRequest;
 import org.mycore.oai.pmh.jaxb.ListRecordsType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 
+/**
+ * Handles the OAI-PMH <code>ListRecords</code> verb.
+ */
 public class ListRecordsHandler extends ListDataHandler {
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public ListRecordsHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

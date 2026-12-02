@@ -7,11 +7,22 @@ package org.mycore.oai.pmh;
  */
 public enum Verb {
 
+    /** Retrieves an individual metadata record from a repository. */
     GET_RECORD("GetRecord"),
+
+    /** Retrieves information about a repository. */
     IDENTIFY("Identify"),
+
+    /** Harvests the headers of records. */
     LIST_IDENTIFIERS("ListIdentifiers"),
+
+    /** Retrieves the metadata formats available from a repository. */
     LIST_METADATA_FORMATS("ListMetadataFormats"),
+
+    /** Harvests records from a repository. */
     LIST_RECORDS("ListRecords"),
+
+    /** Retrieves the set structure of a repository. */
     LIST_SETS("ListSets");
 
     private final String value;

@@ -15,10 +15,18 @@ public class FriendsDescription implements Description {
 
     private List<String> friendsList;
 
+    /**
+     * Creates an empty friends description.
+     */
     public FriendsDescription() {
         this.friendsList = new ArrayList<>();
     }
 
+    /**
+     * Creates a friends description with the given repositories.
+     *
+     * @param friends base URLs of confederate repositories
+     */
     public FriendsDescription(String... friends) {
         this.friendsList = new ArrayList<>();
         Collections.addAll(friendsList, friends);
@@ -43,6 +51,11 @@ public class FriendsDescription implements Description {
         }
     }
 
+    /**
+     * Returns the base URLs of confederate repositories.
+     *
+     * @return list of base URLs
+     */
     public List<String> getFriendsList() {
         return friendsList;
     }

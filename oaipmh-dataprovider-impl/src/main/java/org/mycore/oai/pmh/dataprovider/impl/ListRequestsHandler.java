@@ -32,10 +32,21 @@ import org.mycore.oai.pmh.jaxb.ResumptionTokenType;
  */
 public abstract class ListRequestsHandler extends JAXBVerbHandler {
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public ListRequestsHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }
 
+    /**
+     * Converts a resumption token to its JAXB representation.
+     *
+     * @param resumptionToken the resumption token to convert
+     * @return the JAXB resumption token
+     */
     protected ResumptionTokenType toJAXBResumptionToken(ResumptionToken resumptionToken) {
         ResumptionTokenType rtt = new ResumptionTokenType();
         rtt.setValue(resumptionToken.getToken());

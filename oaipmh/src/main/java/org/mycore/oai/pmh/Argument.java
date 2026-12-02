@@ -7,12 +7,25 @@ package org.mycore.oai.pmh;
  */
 public enum Argument {
 
+    /** The OAI-PMH request type. */
     VERB("verb"),
+
+    /** The unique identifier of an item in the repository. */
     IDENTIFIER("identifier"),
+
+    /** The prefix of the metadata format to disseminate. */
     METADATA_PREFIX("metadataPrefix"),
+
+    /** Lower bound of datestamp-based selective harvesting. */
     FROM("from"),
+
+    /** Upper bound of datestamp-based selective harvesting. */
     UNTIL("until"),
+
+    /** Set membership for selective harvesting. */
     SET("set"),
+
+    /** Flow control token returned by a previous incomplete list request. */
     RESUMPTION_TOKEN("resumptionToken");
 
     private final String value;

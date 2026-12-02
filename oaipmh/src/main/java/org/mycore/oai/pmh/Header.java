@@ -12,8 +12,12 @@ import java.util.Objects;
  */
 public class Header {
 
+    /**
+     * Status of a record.
+     */
     public enum Status {
 
+        /** The record has been deleted. */
         DELETED("deleted");
 
         private final String value;

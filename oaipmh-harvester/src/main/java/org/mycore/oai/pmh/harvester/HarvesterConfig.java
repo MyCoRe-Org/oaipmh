@@ -14,6 +14,9 @@ public class HarvesterConfig {
 
     private Map<String, Class<? extends Description>> descriptionMap;
 
+    /**
+     * Creates a new configuration without any registered descriptions.
+     */
     public HarvesterConfig() {
         this.descriptionMap = new HashMap<>();
     }

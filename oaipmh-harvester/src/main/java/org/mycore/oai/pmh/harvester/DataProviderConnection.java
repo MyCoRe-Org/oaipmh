@@ -27,11 +27,18 @@ public class DataProviderConnection {
 
     private static final Logger LOGGER = LogManager.getLogger();
 
+    /**
+     * HTTP content codings supported for responses of a data provider.
+     */
     public enum Encoding {
 
+        /** Content compressed in ZIP format. */
         COMPRESS("compress"),
+        /** Content compressed in GZIP format. */
         GZIP("gzip"),
+        /** Uncompressed content. */
         IDENTITY("identity"),
+        /** Content compressed in DEFLATE format. */
         DEFLATE("deflate");
 
         private final String value;
@@ -71,18 +78,37 @@ public class DataProviderConnection {
         }
     }
 
+    /** The base URL of the OAI-PMH data provider. */
     protected String baseURL;
 
+    /**
+     * Creates a new connection to the data provider at the given base URL.
+     *
+     * @param baseURL the base URL of the OAI-PMH data provider
+     */
     public DataProviderConnection(String baseURL) {
         this.baseURL = baseURL;
     }
 
+    /**
+     * Sends an <code>Identify</code> request.
+     *
+     * @return the response of the data provider
+     * @throws HarvestException if the request fails
+     */
     public InputStream identify() {
         String requestURL = baseURL;
         requestURL = addParameter(requestURL, Argument.VERB, Verb.IDENTIFY.value());
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>ListSets</code> request.
+     *
+     * @param resumptionToken the resumption token of a previous request, or <code>null</code> for the first request
+     * @return the response of the data provider
+     * @throws HarvestException if the request fails
+     */
     public InputStream listSets(String resumptionToken) {
         String requestURL = baseURL;
         requestURL = addParameter(requestURL, Argument.VERB, Verb.LIST_SETS.value());
@@ -90,6 +116,13 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>ListMetadataFormats</code> request.
+     *
+     * @param identifier the identifier of an item, or <code>null</code> to list all formats of the repository
+     * @return the response of the data provider
+     * @throws HarvestException if the request fails
+     */
     public InputStream listMetadataFormats(String identifier) {
         String requestURL = baseURL;
         requestURL = addParameter(requestURL, Argument.VERB, Verb.LIST_METADATA_FORMATS.value());
@@ -97,6 +130,17 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>ListIdentifiers</code> request.
+     *
+     * @param metadataPrefix the metadata prefix, required
+     * @param from optional lower bound for datestamp-based selective harvesting, may be <code>null</code>
+     * @param until optional upper bound for datestamp-based selective harvesting, may be <code>null</code>
+     * @param setSpec optional set for set-based selective harvesting, may be <code>null</code>
+     * @return the response of the data provider
+     * @throws IllegalArgumentException if <code>metadataPrefix</code> is <code>null</code>
+     * @throws HarvestException if the request fails
+     */
     public InputStream listIdentifiers(String metadataPrefix, String from, String until, String setSpec) {
         if (metadataPrefix == null) {
             throw new IllegalArgumentException("metadataPrefix is null");
@@ -110,6 +154,14 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>ListIdentifiers</code> request to continue an incomplete list.
+     *
+     * @param resumptionToken the resumption token of a previous request
+     * @return the response of the data provider
+     * @throws IllegalArgumentException if <code>resumptionToken</code> is <code>null</code>
+     * @throws HarvestException if the request fails
+     */
     public InputStream listIdentifiers(String resumptionToken) {
         if (resumptionToken == null) {
             throw new IllegalArgumentException("resumptionToken is null");
@@ -120,6 +172,17 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>ListRecords</code> request.
+     *
+     * @param metadataPrefix the metadata prefix, required
+     * @param from optional lower bound for datestamp-based selective harvesting, may be <code>null</code>
+     * @param until optional upper bound for datestamp-based selective harvesting, may be <code>null</code>
+     * @param setSpec optional set for set-based selective harvesting, may be <code>null</code>
+     * @return the response of the data provider
+     * @throws IllegalArgumentException if <code>metadataPrefix</code> is <code>null</code>
+     * @throws HarvestException if the request fails
+     */
     public InputStream listRecords(String metadataPrefix, String from, String until, String setSpec) {
         if (metadataPrefix == null) {
             throw new IllegalArgumentException("metadataPrefix is null");
@@ -133,6 +196,14 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>ListRecords</code> request to continue an incomplete list.
+     *
+     * @param resumptionToken the resumption token of a previous request
+     * @return the response of the data provider
+     * @throws IllegalArgumentException if <code>resumptionToken</code> is <code>null</code>
+     * @throws HarvestException if the request fails
+     */
     public InputStream listRecords(String resumptionToken) {
         if (resumptionToken == null) {
             throw new IllegalArgumentException("resumptionToken is null");
@@ -143,6 +214,15 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a <code>GetRecord</code> request.
+     *
+     * @param identifier the identifier of the item
+     * @param metadataPrefix the metadata prefix
+     * @return the response of the data provider
+     * @throws IllegalArgumentException if <code>identifier</code> or <code>metadataPrefix</code> is <code>null</code>
+     * @throws HarvestException if the request fails
+     */
     public InputStream getRecord(String identifier, String metadataPrefix) {
         if (identifier == null || metadataPrefix == null) {
             throw new IllegalArgumentException("identifier or metadataPrefix is null");
@@ -154,6 +234,13 @@ public class DataProviderConnection {
         return doRequest(requestURL);
     }
 
+    /**
+     * Sends a HTTP GET request and returns the decoded response body.
+     *
+     * @param requestString the complete request URL
+     * @return the response body, decompressed according to its content coding
+     * @throws HarvestException if the request fails or the HTTP status is not <code>200</code>
+     */
     protected InputStream doRequest(String requestString) throws HarvestException {
         URL requestURL = buildRequestURL(requestString);
         // open connection
@@ -210,6 +297,14 @@ public class DataProviderConnection {
         con.setRequestProperty("Accept-Encoding", encodings);
     }
 
+    /**
+     * Appends a URL encoded query parameter to the given URL. A fragment of the URL is preserved.
+     *
+     * @param url the URL to extend
+     * @param arg the OAI-PMH argument used as parameter name
+     * @param value the parameter value; if <code>null</code> or empty, the URL is returned unchanged
+     * @return the URL with the parameter appended
+     */
     protected String addParameter(String url, Argument arg, String value) {
         if (value == null || value.length() <= 0) {
             return url;

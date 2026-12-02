@@ -67,16 +67,32 @@ import org.mycore.oai.pmh.jaxb.SetType;
 import org.mycore.oai.pmh.jaxb.StatusType;
 import org.w3c.dom.Element;
 
+/**
+ * Converts JAXB representations of OAI-PMH responses into the objects of the OAI-PMH API.
+ */
 public class JAXBConverter {
 
     private static final Logger LOGGER = LogManager.getLogger();
 
     private HarvesterConfig config;
 
+    /**
+     * Creates a new converter.
+     *
+     * @param config the harvester configuration used to resolve descriptions
+     */
     public JAXBConverter(HarvesterConfig config) {
         this.config = config;
     }
 
+    /**
+     * Throws the matching {@link OAIException} if the response contains an OAI-PMH error. Only the first error is
+     * taken into account.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the error code is unknown
+     */
     protected void handleOAIException(OAIPMHtype oaipmh) throws OAIException {
         List<OAIPMHerrorType> errorList = oaipmh.getError();
         if (errorList.isEmpty()) {
@@ -105,6 +121,14 @@ public class JAXBConverter {
         throw new HarvestException("Unknown oai exception occur: " + msg);
     }
 
+    /**
+     * Converts the <code>Identify</code> response of a data provider.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @return the identify information
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the response does not contain a <code>Identify</code> element
+     */
     public Identify convertIdentify(OAIPMHtype oaipmh) throws OAIException {
         // first handle possible exception
         handleOAIException(oaipmh);
@@ -128,6 +152,14 @@ public class JAXBConverter {
         return id;
     }
 
+    /**
+     * Converts the <code>ListSets</code> response of a data provider.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @return the sets including the resumption token
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the response does not contain a <code>ListSets</code> element
+     */
     public OAIDataList<Set> convertListSets(OAIPMHtype oaipmh) throws OAIException {
         // first handle possible exception
         handleOAIException(oaipmh);
@@ -147,6 +179,14 @@ public class JAXBConverter {
         return setList;
     }
 
+    /**
+     * Converts the <code>ListMetadataFormats</code> response of a data provider.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @return the metadata formats
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the response does not contain a <code>ListMetadataFormats</code> element
+     */
     public List<MetadataFormat> convertListMetadataFormats(OAIPMHtype oaipmh) throws OAIException {
         // first handle possible exception
         handleOAIException(oaipmh);
@@ -164,6 +204,14 @@ public class JAXBConverter {
         return metadataFormatList;
     }
 
+    /**
+     * Converts the <code>ListIdentifiers</code> response of a data provider.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @return the headers including the resumption token
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the response does not contain a <code>ListIdentifiers</code> element
+     */
     public OAIDataList<Header> convertListIdentifiers(OAIPMHtype oaipmh) throws OAIException {
         // first handle possible exception
         handleOAIException(oaipmh);
@@ -181,6 +229,14 @@ public class JAXBConverter {
         return headerList;
     }
 
+    /**
+     * Converts the <code>ListRecords</code> response of a data provider.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @return the records including the resumption token
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the response does not contain a <code>ListRecords</code> element
+     */
     public OAIDataList<Record> convertListRecords(OAIPMHtype oaipmh) throws OAIException {
         // first handle possible exception
         handleOAIException(oaipmh);
@@ -198,6 +254,14 @@ public class JAXBConverter {
         return recordList;
     }
 
+    /**
+     * Converts the <code>GetRecord</code> response of a data provider.
+     *
+     * @param oaipmh the unmarshalled OAI-PMH response
+     * @return the record
+     * @throws OAIException if the response contains an OAI-PMH error
+     * @throws HarvestException if the response does not contain a <code>GetRecord</code> element
+     */
     public Record convertGetRecord(OAIPMHtype oaipmh) throws OAIException {
         // first handle possible exception
         handleOAIException(oaipmh);

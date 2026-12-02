@@ -27,8 +27,16 @@ import org.mycore.oai.pmh.OAIUtils;
  */
 public class OAIRequest {
 
+    /**
+     * Describes how an argument is used by a verb.
+     */
     public enum ArgumentType {
-        OPTIONAL, REQUIRED, EXCLUSIVE
+        /** The argument may be present. */
+        OPTIONAL,
+        /** The argument must be present. */
+        REQUIRED,
+        /** The argument may be present, but then it must be the only argument besides the verb. */
+        EXCLUSIVE
     }
 
     private String verb;
@@ -47,34 +55,75 @@ public class OAIRequest {
 
     private BadArgumentException badArgumentException;
 
+    /**
+     * Returns the verb of this request.
+     *
+     * @return the verb
+     */
     public String getVerb() {
         return verb;
     }
 
+    /**
+     * Returns the identifier argument.
+     *
+     * @return the identifier or null if not set
+     */
     public String getIdentifier() {
         return identifier;
     }
 
+    /**
+     * Returns the metadataPrefix argument.
+     *
+     * @return the metadata prefix or null if not set
+     */
     public String getMetadataPrefix() {
         return metadataPrefix;
     }
 
+    /**
+     * Returns the from argument as passed in the request.
+     *
+     * @return the from date as string or null if not set
+     */
     public String getFromAsString() {
         return this.from;
     }
 
+    /**
+     * Returns the until argument as passed in the request.
+     *
+     * @return the until date as string or null if not set
+     */
     public String getUntilAsString() {
         return this.until;
     }
 
+    /**
+     * Returns the parsed from argument.
+     *
+     * @return the from date or null if not set
+     */
     public Instant getFrom() {
         return DateUtils.parse(this.from);
     }
 
+    /**
+     * Returns the parsed until argument.
+     *
+     * @return the until date or null if not set
+     */
     public Instant getUntil() {
         return DateUtils.parse(this.until);
     }
 
+    /**
+     * Returns the until argument as inclusive upper bound. If the until date has day granularity,
+     * the end of that day (UTC) is returned.
+     *
+     * @return the calculated until date or null if not set
+     */
     public Instant getUntilCalculated() {
         if (this.until == null) {
             return null;
@@ -86,10 +135,20 @@ public class OAIRequest {
         return getUntil();
     }
 
+    /**
+     * Returns the resumptionToken argument.
+     *
+     * @return the resumption token or null if not set
+     */
     public String getResumptionToken() {
         return resumptionToken;
     }
 
+    /**
+     * Returns the set argument.
+     *
+     * @return the set spec or null if not set
+     */
     public String getSet() {
         return set;
     }
@@ -179,6 +238,7 @@ public class OAIRequest {
      * it manually. 
      *
      * @param argMap map of valid arguments and argument types of the current verb
+     * @param oaiAdapter the adapter used to check dates and identifiers against the repository description
      * @throws BadArgumentException if the request contains a bad argument
      */
     public void checkBadArgument(Map<Argument, ArgumentType> argMap, OAIAdapter oaiAdapter)

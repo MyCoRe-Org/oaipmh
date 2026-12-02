@@ -13,8 +13,10 @@ import org.mycore.oai.pmh.dc.DCMetadataFormat;
  */
 public class MetadataFormat {
 
+    /** Namespace of the metadata format; its prefix is the metadataPrefix. */
     protected Namespace namespace;
 
+    /** URL of the XML schema of the metadata format. */
     protected String schema;
 
     /**

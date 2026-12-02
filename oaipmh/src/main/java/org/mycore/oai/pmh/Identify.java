@@ -25,8 +25,13 @@ public interface Identify {
      */
     enum DeletedRecordPolicy {
 
+        /** The repository does not maintain information about deletions. */
         NO("no"),
+
+        /** The repository maintains information about deletions with no time limit. */
         PERSISTENT("persistent"),
+
+        /** The repository does not guarantee that a list of deletions is maintained persistently or consistently. */
         TRANSIENT("transient");
 
         private final String value;

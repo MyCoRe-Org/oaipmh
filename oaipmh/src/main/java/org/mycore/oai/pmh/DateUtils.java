@@ -19,10 +19,13 @@ public final class DateUtils {
 
     private static final ThreadLocal<Granularity> CURRENT_GRANULARITY;
 
+    /** The UTC time zone. */
     public static final ZoneId UTC_ZONE;
 
+    /** UTC formatter with day granularity: <code>YYYY-MM-DD</code>. */
     public static final DateTimeFormatter UTC_DAY;
 
+    /** UTC formatter with seconds granularity: <code>YYYY-MM-DDThh:mm:ssZ</code>. */
     public static final DateTimeFormatter UTC_SECOND;
 
     static {

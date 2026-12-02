@@ -25,6 +25,10 @@ import org.mycore.oai.pmh.Argument;
 import org.mycore.oai.pmh.dataprovider.OAIAdapter;
 import org.mycore.oai.pmh.dataprovider.OAIRequest.ArgumentType;
 
+/**
+ * Base class for the <code>ListRecords</code> and <code>ListIdentifiers</code> handlers which share
+ * the same arguments.
+ */
 public abstract class ListDataHandler extends ListRequestsHandler {
 
     private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
@@ -42,6 +46,11 @@ public abstract class ListDataHandler extends ListRequestsHandler {
         return ARGUMENT_MAP;
     }
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public ListDataHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

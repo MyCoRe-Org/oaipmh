@@ -34,6 +34,9 @@ import org.mycore.oai.pmh.jaxb.ListMetadataFormatsType;
 import org.mycore.oai.pmh.jaxb.MetadataFormatType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 
+/**
+ * Handles the OAI-PMH <code>ListMetadataFormats</code> verb.
+ */
 public class ListMetadataFormatsHandler extends JAXBVerbHandler {
 
     private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
@@ -47,6 +50,11 @@ public class ListMetadataFormatsHandler extends JAXBVerbHandler {
         return ARGUMENT_MAP;
     }
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public ListMetadataFormatsHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

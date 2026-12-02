@@ -55,6 +55,11 @@ public class JAXBOAIResponse implements OAIResponse {
 
     private OAIPMHtype oaipmh;
 
+    /**
+     * Creates a new response wrapping the given JAXB object.
+     *
+     * @param oaipmh the JAXB representation of the OAI-PMH response
+     */
     public JAXBOAIResponse(OAIPMHtype oaipmh) {
         this.oaipmh = oaipmh;
     }

@@ -11,19 +11,32 @@ import org.mycore.oai.pmh.Verb;
 /**
  * Base implementation of an {@link OAIProvider}. 
  *
+ * @param <V> the type of verb handler used by this provider
  * @author Matthias Eichner
  */
 public abstract class OAIBaseProvider<V extends OAIVerbHandler<?>> implements OAIProvider {
 
     private static final Logger LOGGER = LogManager.getLogger();
 
+    /**
+     * The adapter which provides access to the repository content.
+     */
     protected OAIAdapter oaiAdapter;
 
+    /**
+     * Creates a new provider using the given adapter.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public OAIBaseProvider(OAIAdapter oaiAdapter) {
         this();
         setAdapter(oaiAdapter);
     }
 
+    /**
+     * Creates a new provider without an adapter. The adapter has to be set with {@link #setAdapter(OAIAdapter)}
+     * before handling requests.
+     */
     public OAIBaseProvider() {
     }
 
@@ -71,10 +84,32 @@ public abstract class OAIBaseProvider<V extends OAIVerbHandler<?>> implements OA
         this.oaiAdapter = adapter;
     }
 
+    /**
+     * Returns the verb handler responsible for the given verb.
+     *
+     * @param verb the requested verb
+     * @return the verb handler
+     * @throws BadVerbException if the verb is not supported
+     */
     protected abstract V getVerbHandler(Verb verb) throws BadVerbException;
 
+    /**
+     * Handles the request with the given verb handler.
+     *
+     * @param request the request to handle
+     * @param verbHandler the verb handler responsible for the request
+     * @return the response
+     * @throws OAIException if an OAI-PMH error occurs while handling the request
+     */
     protected abstract OAIResponse handle(OAIRequest request, V verbHandler) throws OAIException;
 
+    /**
+     * Creates an error response for the given exception.
+     *
+     * @param oaiExc the OAI-PMH error
+     * @param request the request which caused the error
+     * @return the error response
+     */
     protected abstract OAIResponse getErrorResponse(OAIException oaiExc, OAIRequest request);
 
 }

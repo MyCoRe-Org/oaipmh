@@ -1,3 +1,6 @@
+/**
+ * JAXB based implementation of the OAI-PMH data provider API.
+ */
 module org.mycore.oai.pmh.dataprovider.impl {
     requires jakarta.xml.bind;
     requires org.mycore.oai.pmh;

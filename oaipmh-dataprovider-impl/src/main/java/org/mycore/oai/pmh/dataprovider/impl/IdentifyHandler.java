@@ -36,8 +36,16 @@ import org.mycore.oai.pmh.jaxb.GranularityType;
 import org.mycore.oai.pmh.jaxb.IdentifyType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 
+/**
+ * Handles the OAI-PMH <code>Identify</code> verb.
+ */
 public class IdentifyHandler extends JAXBVerbHandler {
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public IdentifyHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

@@ -74,6 +74,11 @@ public final class HarvesterBuilder {
         HarvesterBuilder.harvesterFactory = Objects.requireNonNull(harvesterFactory);
     }
 
+    /**
+     * Returns the harvester factory used to create new harvesters.
+     *
+     * @return the configured factory, or an empty optional if none is set
+     */
     public static Optional<? extends HarvesterFactory> getHarvesterFactory() {
         return Optional.ofNullable(harvesterFactory);
     }

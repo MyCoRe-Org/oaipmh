@@ -9,6 +9,11 @@ public class SimpleResumptionToken implements ResumptionToken {
 
     private String token;
 
+    /**
+     * Creates a new resumption token.
+     *
+     * @param token the token as string
+     */
     public SimpleResumptionToken(String token) {
         this.token = token;
     }
@@ -22,6 +27,11 @@ public class SimpleResumptionToken implements ResumptionToken {
         return this.token;
     }
 
+    /**
+     * Sets the token.
+     *
+     * @param token the token as string
+     */
     public void setToken(String token) {
         this.token = token;
     }

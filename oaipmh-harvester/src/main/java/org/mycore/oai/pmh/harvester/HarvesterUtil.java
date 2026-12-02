@@ -27,6 +27,8 @@ public final class HarvesterUtil {
     /**
      * Gets all records.
      *
+     * @param harvester
+     *            the harvester used to request the data provider
      * @param metadataPrefix
      *            (required) Specifies that records should be returned only if the metadata format matching
      *            the supplied metadataPrefix is available or, depending on the repository's support for deletions,
@@ -56,6 +58,8 @@ public final class HarvesterUtil {
     /**
      * Get all headers.
      *
+     * @param harvester
+     *            the harvester used to request the data provider
      * @param metadataPrefix
      *            (required) Specifies that headers should be returned only if the metadata format matching
      *            the supplied metadataPrefix is available or, depending on the repository's support for deletions,
@@ -85,6 +89,8 @@ public final class HarvesterUtil {
     /**
      * Get all sets
      *
+     * @param harvester
+     *            the harvester used to request the data provider
      * @return Stream of sets.
      *
      * @throws HarvestException

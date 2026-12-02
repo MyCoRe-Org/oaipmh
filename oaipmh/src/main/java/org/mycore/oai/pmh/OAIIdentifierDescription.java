@@ -18,10 +18,19 @@ public class OAIIdentifierDescription implements Description {
 
     private String sampleId;
 
+    /**
+     * Creates an empty oai-identifier description.
+     */
     public OAIIdentifierDescription() {
         this("", "");
     }
 
+    /**
+     * Creates a new oai-identifier description.
+     *
+     * @param repositoryIdentifier the repository identifier, e.g. a domain name
+     * @param sampleId local part of a sample identifier, without the prefix
+     */
     public OAIIdentifierDescription(String repositoryIdentifier, String sampleId) {
         this.repositoryIdentifier = repositoryIdentifier;
         this.sampleId = sampleId;
@@ -47,22 +56,48 @@ public class OAIIdentifierDescription implements Description {
         this.sampleId = oaiIdentifier.getChildText("sampleIdentifier", OAIConstants.NS_OAI_ID);
     }
 
+    /**
+     * Returns the identifier prefix, e.g. <code>oai:example.org:</code>.
+     *
+     * @return the prefix of all identifiers of the repository
+     */
     public String getPrefix() {
         return SCHEME + DELIMITER + this.repositoryIdentifier + DELIMITER;
     }
 
+    /**
+     * Returns a sample identifier including the prefix.
+     *
+     * @return the sample identifier
+     */
     public String getSampleIdentifier() {
         return getPrefix() + this.sampleId;
     }
 
+    /**
+     * Returns the repository identifier.
+     *
+     * @return the repository identifier
+     */
     public String getRepositoryIdentifier() {
         return repositoryIdentifier;
     }
 
+    /**
+     * Returns the delimiter between the parts of an oai-identifier.
+     *
+     * @return the delimiter <code>:</code>
+     */
     public static String getDelimiter() {
         return DELIMITER;
     }
 
+    /**
+     * Checks if the given identifier starts with the prefix of this description.
+     *
+     * @param id the identifier to check
+     * @return true if the identifier belongs to this repository
+     */
     public boolean isValid(String id) {
         // TODO check pattern
         // oai:[a-zA-Z][a-zA-Z0-9\-]*(\.[a-zA-Z][a-zA-Z0-9\-]*)+:[a-zA-Z0-9\-_\.!~\*'\(\);/\?:@&=\+$,%]+

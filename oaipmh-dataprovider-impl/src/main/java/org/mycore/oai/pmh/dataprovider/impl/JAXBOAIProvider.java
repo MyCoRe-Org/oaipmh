@@ -41,10 +41,19 @@ import org.mycore.oai.pmh.jaxb.VerbType;
  */
 public class JAXBOAIProvider extends OAIBaseProvider<JAXBVerbHandler> {
 
+    /**
+     * Creates a new provider using the given adapter.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public JAXBOAIProvider(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }
 
+    /**
+     * Creates a new provider without an adapter. The adapter has to be set with
+     * {@link #setAdapter(org.mycore.oai.pmh.dataprovider.OAIAdapter)} before handling requests.
+     */
     public JAXBOAIProvider() {
         super();
     }
@@ -75,6 +84,13 @@ public class JAXBOAIProvider extends OAIBaseProvider<JAXBVerbHandler> {
         return new JAXBOAIResponse(oaipmh);
     }
 
+    /**
+     * Creates the JAXB <code>request</code> element of the response.
+     *
+     * @param req the request
+     * @param errorOccur if true, only the base url is set and the request arguments are omitted
+     * @return the JAXB request element
+     */
     protected RequestType getRequestType(OAIRequest req, boolean errorOccur) {
         RequestType rt = new RequestType();
         rt.setValue(this.getAdapter().getIdentify().getBaseURL());
@@ -101,6 +117,13 @@ public class JAXBOAIProvider extends OAIBaseProvider<JAXBVerbHandler> {
         return new JAXBOAIResponse(oaipmh);
     }
 
+    /**
+     * Creates a JAXB <code>error</code> element.
+     *
+     * @param errorCode the OAI-PMH error code
+     * @param errorDescription the error description
+     * @return the JAXB error element
+     */
     protected OAIPMHerrorType getError(ErrorCode errorCode, String errorDescription) {
         OAIPMHerrorType error = new OAIPMHerrorType();
         error.setCode(OAIPMHerrorcodeType.fromValue(errorCode.value()));
@@ -108,6 +131,11 @@ public class JAXBOAIProvider extends OAIBaseProvider<JAXBVerbHandler> {
         return error;
     }
 
+    /**
+     * Returns the response date of the response.
+     *
+     * @return the current time
+     */
     protected Instant getResponseDate() {
         return Instant.now();
     }

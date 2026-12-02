@@ -34,10 +34,21 @@ import org.mycore.oai.pmh.jaxb.MetadataType;
 import org.mycore.oai.pmh.jaxb.RecordType;
 import org.mycore.oai.pmh.jaxb.StatusType;
 
+/**
+ * Utility methods to convert OAI-PMH model objects to their JAXB representation.
+ */
 public final class JAXBUtils {
 
     private static final Logger LOGGER = LogManager.getLogger();
 
+    /**
+     * Converts a record to its JAXB representation.
+     *
+     * @param record the record to convert
+     * @param identify the repository description, used to check the record identifier
+     * @return the JAXB record
+     * @throws OAIImplementationException if the metadata or about elements cannot be converted
+     */
     public static RecordType toJAXBRecord(Record record, Identify identify) {
         RecordType recordType = new RecordType();
         recordType.setHeader(toJAXBHeader(record.getHeader(), identify));
@@ -65,6 +76,13 @@ public final class JAXBUtils {
         return recordType;
     }
 
+    /**
+     * Converts a header to its JAXB representation. An invalid identifier is logged but still used.
+     *
+     * @param header the header to convert
+     * @param identify the repository description, used to check the identifier
+     * @return the JAXB header
+     */
     public static HeaderType toJAXBHeader(Header header, Identify identify) {
         HeaderType headerType = new HeaderType();
         String id = header.getId();

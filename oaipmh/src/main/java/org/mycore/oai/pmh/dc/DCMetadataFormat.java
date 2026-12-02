@@ -13,6 +13,9 @@ import org.mycore.oai.pmh.OAIConstants;
  */
 public class DCMetadataFormat extends MetadataFormat {
 
+    /**
+     * Creates the <code>oai_dc</code> metadata format.
+     */
     public DCMetadataFormat() {
         super(OAIConstants.NS_OAI_DC, OAIConstants.SCHEMA_DC);
     }

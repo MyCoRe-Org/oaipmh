@@ -11,8 +11,14 @@ import org.jdom2.JDOMException;
  */
 public interface OAIResponse {
 
+    /**
+     * Output format of the xml text.
+     */
     enum Format {
-        UNFORMATTED, FORMATTED
+        /** Xml text without additional whitespace. */
+        UNFORMATTED,
+        /** Pretty printed xml text. */
+        FORMATTED
     }
 
     /**

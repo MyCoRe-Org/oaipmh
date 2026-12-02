@@ -17,6 +17,7 @@ public class OAIDataList<T> extends ArrayList<T> implements Cloneable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /** The resumption token of this list, <code>null</code> if the list is complete. */
     private ResumptionToken resumptionToken;
 
     /**

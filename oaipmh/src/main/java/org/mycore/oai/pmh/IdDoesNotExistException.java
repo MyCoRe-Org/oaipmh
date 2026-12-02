@@ -12,14 +12,24 @@ public class IdDoesNotExistException extends OAIException {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /** The unknown or illegal identifier. */
     private String id;
 
+    /** Custom error message, overrides the generated one if set. */
     private String message;
 
+    /**
+     * Creates a new exception without an identifier.
+     */
     public IdDoesNotExistException() {
         this("");
     }
 
+    /**
+     * Creates a new exception for the given identifier.
+     *
+     * @param id the unknown or illegal identifier
+     */
     public IdDoesNotExistException(String id) {
         this.id = id;
     }
@@ -29,6 +39,12 @@ public class IdDoesNotExistException extends OAIException {
         return ErrorCode.ID_DOES_NOT_EXIST;
     }
 
+    /**
+     * Sets a custom error message.
+     *
+     * @param message the error message
+     * @return this exception
+     */
     public IdDoesNotExistException setMessage(String message) {
         this.message = message;
         return this;

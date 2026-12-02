@@ -37,6 +37,9 @@ import org.mycore.oai.pmh.jaxb.ListSetsType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 import org.mycore.oai.pmh.jaxb.SetType;
 
+/**
+ * Handles the OAI-PMH <code>ListSets</code> verb.
+ */
 public class ListSetsHandler extends ListRequestsHandler {
 
     private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
@@ -50,6 +53,11 @@ public class ListSetsHandler extends ListRequestsHandler {
         return ARGUMENT_MAP;
     }
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public ListSetsHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

@@ -11,8 +11,15 @@ public class NoSetHierarchyException extends OAIException {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /** Custom error message, overrides the default one if set. */
     private String message;
 
+    /**
+     * Sets a custom error message.
+     *
+     * @param message the error message
+     * @return this exception
+     */
     public NoSetHierarchyException setMessage(String message) {
         this.message = message;
         return this;

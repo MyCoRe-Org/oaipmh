@@ -1,3 +1,6 @@
+/**
+ * JAXB based implementation of the OAI-PMH harvester API.
+ */
 module org.mycore.oai.pmh.harvester.impl {
     requires jakarta.xml.bind;
     requires org.mycore.oai.pmh;

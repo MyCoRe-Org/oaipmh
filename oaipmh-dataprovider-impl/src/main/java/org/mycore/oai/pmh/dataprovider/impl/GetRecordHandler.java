@@ -32,6 +32,9 @@ import org.mycore.oai.pmh.jaxb.GetRecordType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 import org.mycore.oai.pmh.jaxb.RecordType;
 
+/**
+ * Handles the OAI-PMH <code>GetRecord</code> verb.
+ */
 public class GetRecordHandler extends JAXBVerbHandler {
 
     private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
@@ -41,6 +44,11 @@ public class GetRecordHandler extends JAXBVerbHandler {
         ARGUMENT_MAP.put(Argument.METADATA_PREFIX, ArgumentType.REQUIRED);
     }
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public GetRecordHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

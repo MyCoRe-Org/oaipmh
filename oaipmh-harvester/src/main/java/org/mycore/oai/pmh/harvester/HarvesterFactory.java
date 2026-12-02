@@ -20,8 +20,20 @@ package org.mycore.oai.pmh.harvester;
 
 import java.net.URL;
 
+/**
+ * Service interface to create {@link Harvester} instances. Implementations are loaded via
+ * {@link java.util.ServiceLoader} by {@link HarvesterBuilder}.
+ */
 public interface HarvesterFactory {
 
+    /**
+     * Creates a new harvester for the given data provider.
+     *
+     * @param oaiURL the base URL of the OAI-PMH data provider
+     * @param config the harvester configuration
+     * @return a new harvester
+     * @throws HarvestException if the harvester could not be created
+     */
     Harvester getHarvester(URL oaiURL, HarvesterConfig config) throws HarvestException;
 
 }

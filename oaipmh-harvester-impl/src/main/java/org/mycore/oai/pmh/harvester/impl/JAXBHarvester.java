@@ -67,12 +67,26 @@ public class JAXBHarvester implements Harvester {
 
     private JAXBContext jaxbContext;
 
+    /**
+     * Creates a new harvester for the given data provider.
+     *
+     * @param baseURL the base URL of the OAI-PMH data provider
+     * @param config the harvester configuration
+     * @throws JAXBException if the JAXB context could not be created
+     */
     public JAXBHarvester(URL baseURL, HarvesterConfig config) throws JAXBException {
         this.baseURL = baseURL.toString();
         this.config = config;
         this.jaxbContext = JAXBContext.newInstance(OAIPMHtype.class);
     }
 
+    /**
+     * Unmarshalls an OAI-PMH response and closes the stream.
+     *
+     * @param is the response of the data provider
+     * @return the unmarshalled response
+     * @throws HarvestException if the response could not be unmarshalled
+     */
     // a failure to close the stream is only logged, the result is returned anyway
     @SuppressWarnings({ "unchecked", "PMD.UseTryWithResources" })
     protected OAIPMHtype unmarshall(InputStream is) {
