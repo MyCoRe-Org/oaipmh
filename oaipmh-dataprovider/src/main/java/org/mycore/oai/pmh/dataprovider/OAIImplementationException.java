@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh.dataprovider;
 
+import java.io.Serial;
+
 /**
  * Is thrown if the implementation of the oai provider/adapter is invalid.
  * 
@@ -7,6 +9,7 @@ package org.mycore.oai.pmh.dataprovider;
  */
 public class OAIImplementationException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public OAIImplementationException(String message) {

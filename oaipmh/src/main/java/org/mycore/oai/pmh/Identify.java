@@ -2,7 +2,6 @@ package org.mycore.oai.pmh;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * This class is used to retrieve information about a repository.
@@ -25,16 +24,45 @@ public interface Identify {
      * </ol>
      */
     enum DeletedRecordPolicy {
-        No, Persistent, Transient;
 
-        public String value() {
-            return this.name().toLowerCase(Locale.ENGLISH);
+        NO("no"),
+        PERSISTENT("persistent"),
+        TRANSIENT("transient");
+
+        private final String value;
+
+        DeletedRecordPolicy(String value) {
+            this.value = value;
         }
 
-        public static DeletedRecordPolicy get(String drp) {
-            String lower = drp.toLowerCase(Locale.ENGLISH);
-            String first = lower.substring(0, 1).toUpperCase(Locale.ENGLISH);
-            return DeletedRecordPolicy.valueOf(first + lower.substring(1));
+        /**
+         * Returns the deleted record policy as written in OAI-PMH requests and responses.
+         *
+         * @return the value, e.g. <code>persistent</code>
+         */
+        public String value() {
+            return value;
+        }
+
+        /**
+         * Returns the constant for a deleted record policy as written in OAI-PMH requests and responses.
+         *
+         * @param value the value, e.g. <code>persistent</code>
+         * @return the matching constant
+         * @throws IllegalArgumentException if no constant matches the value
+         */
+        public static DeletedRecordPolicy fromValue(String value) {
+            for (DeletedRecordPolicy constant : values()) {
+                if (constant.value.equals(value)) {
+                    return constant;
+                }
+            }
+            throw new IllegalArgumentException("Unknown deleted record policy: " + value);
+        }
+
+        @Override
+        public String toString() {
+            return value;
         }
     }
 

@@ -44,8 +44,10 @@ public abstract class JAXBVerbHandler implements OAIVerbHandler<OAIPMHtype> {
      *
      * @param request the request to handle
      */
+    @Override
     public abstract OAIPMHtype handle(OAIRequest request) throws OAIException;
 
+    @Override
     public abstract Map<Argument, ArgumentType> getArgumentMap();
 
 }

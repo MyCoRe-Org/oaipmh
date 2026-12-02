@@ -82,8 +82,7 @@ public class JAXBOAIResponse implements OAIResponse {
                 new JAXBElement<>(new QName(OAIConstants.NS_OAI.getURI(), OAIConstants.XML_OAI_ROOT), OAIPMHtype.class,
                     this.oaipmh),
                 outFilter);
-            Element rootElement = saxHandler.getDocument().detachRootElement();
-            return rootElement;
+            return saxHandler.getDocument().detachRootElement();
         } catch (Exception exc) {
             throw new JDOMException("while marshalling", exc);
         }
@@ -96,7 +95,7 @@ public class JAXBOAIResponse implements OAIResponse {
 
     @Override
     public String toString() {
-        return toString(Format.unformatted);
+        return toString(Format.UNFORMATTED);
     }
 
     @Override
@@ -104,7 +103,7 @@ public class JAXBOAIResponse implements OAIResponse {
         try {
             Element e = marshal();
             XMLOutputter out = new XMLOutputter(
-                Format.formatted.equals(format) ? org.jdom2.output.Format.getPrettyFormat()
+                Format.FORMATTED.equals(format) ? org.jdom2.output.Format.getPrettyFormat()
                     : org.jdom2.output.Format.getRawFormat());
             StringWriter writer = new StringWriter();
             out.output(e, writer);

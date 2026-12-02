@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
+
 /**
  * Thrown if the combination of the values of the from, until, set
  * and metadataPrefix arguments results in an empty list.
@@ -7,6 +9,7 @@ package org.mycore.oai.pmh;
  * @author Matthias Eichner
  */
 public class NoRecordsMatchException extends OAIException {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String message;
@@ -26,7 +29,7 @@ public class NoRecordsMatchException extends OAIException {
 
     @Override
     public ErrorCode getCode() {
-        return ErrorCode.noRecordsMatch;
+        return ErrorCode.NO_RECORDS_MATCH;
     }
 
     @Override

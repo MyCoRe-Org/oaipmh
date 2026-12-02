@@ -57,7 +57,9 @@ import org.mycore.oai.pmh.jaxb.OAIPMHtype;
  */
 public class JAXBHarvester implements Harvester {
 
-    private static Logger LOGGER = LogManager.getLogger();
+    private static final Logger LOGGER = LogManager.getLogger();
+
+    private static final String UNEXPECTED_EXCEPTION = "Unexpected exception occur";
 
     private String baseURL;
 
@@ -71,7 +73,8 @@ public class JAXBHarvester implements Harvester {
         this.jaxbContext = JAXBContext.newInstance(OAIPMHtype.class);
     }
 
-    @SuppressWarnings("unchecked")
+    // a failure to close the stream is only logged, the result is returned anyway
+    @SuppressWarnings({ "unchecked", "PMD.UseTryWithResources" })
     protected OAIPMHtype unmarshall(InputStream is) {
         try {
             Unmarshaller um = jaxbContext.createUnmarshaller();
@@ -95,7 +98,7 @@ public class JAXBHarvester implements Harvester {
         try {
             return converter.convertIdentify(oaipmh);
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -119,7 +122,7 @@ public class JAXBHarvester implements Harvester {
         } catch (BadResumptionTokenException | NoSetHierarchyException e) { //NOPMD
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -128,7 +131,7 @@ public class JAXBHarvester implements Harvester {
         try {
             return this.listMetadataFormats(null);
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -143,7 +146,7 @@ public class JAXBHarvester implements Harvester {
         } catch (IdDoesNotExistException | NoMetadataFormatsException e) { //NOPMD
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -160,7 +163,7 @@ public class JAXBHarvester implements Harvester {
             | NoSetHierarchyException e) {
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -174,7 +177,7 @@ public class JAXBHarvester implements Harvester {
         } catch (BadResumptionTokenException e) { //NOPMD
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -191,7 +194,7 @@ public class JAXBHarvester implements Harvester {
             | NoSetHierarchyException e) {
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -205,7 +208,7 @@ public class JAXBHarvester implements Harvester {
         } catch (BadResumptionTokenException e) { //NOPMD
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 
@@ -220,7 +223,7 @@ public class JAXBHarvester implements Harvester {
         } catch (CannotDisseminateFormatException | IdDoesNotExistException e) { //NOPMD
             throw e;
         } catch (OAIException e) {
-            throw new HarvestException("Unexpected exception occur", e);
+            throw new HarvestException(UNEXPECTED_EXCEPTION, e);
         }
     }
 

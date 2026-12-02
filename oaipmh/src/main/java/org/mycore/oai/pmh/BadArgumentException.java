@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
+
 /**
  * Thrown if the request includes illegal arguments, is missing required arguments, includes a repeated argument,
  * or values for arguments have an illegal syntax.
@@ -7,10 +9,11 @@ package org.mycore.oai.pmh;
  * @author Matthias Eichner
  */
 public class BadArgumentException extends OAIException {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public enum Type {
-        invalid, missing, repeated, illegalSyntax
+        INVALID, MISSING, REPEATED, ILLEGAL_SYNTAX
     }
 
     private Type type;
@@ -21,12 +24,12 @@ public class BadArgumentException extends OAIException {
 
     @Override
     public ErrorCode getCode() {
-        return ErrorCode.badArgument;
+        return ErrorCode.BAD_ARGUMENT;
     }
 
     public BadArgumentException(Type type, String... arguments) {
         this.type = type;
-        this.arguments = arguments;
+        this.arguments = arguments == null ? null : arguments.clone();
     }
 
     public BadArgumentException(String message) {
@@ -39,13 +42,13 @@ public class BadArgumentException extends OAIException {
         if (this.message != null) {
             return this.message;
         } else {
-            if (Type.invalid.equals(type)) {
+            if (Type.INVALID.equals(type)) {
                 return ba.append("following argument(s) are invalid ").append(idsAsString()).toString();
-            } else if (Type.missing.equals(type)) {
+            } else if (Type.MISSING.equals(type)) {
                 return ba.append("following argument(s) are missing ").append(idsAsString()).toString();
-            } else if (Type.repeated.equals(type)) {
+            } else if (Type.REPEATED.equals(type)) {
                 return ba.append("following argument(s) are repeated ").append(idsAsString()).toString();
-            } else if (Type.illegalSyntax.equals(type)) {
+            } else if (Type.ILLEGAL_SYNTAX.equals(type)) {
                 return ba.append("following argument(s) have an illegal syntax ").append(idsAsString()).toString();
             }
             return ba.append("reason unknown").toString();

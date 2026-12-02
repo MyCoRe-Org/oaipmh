@@ -15,18 +15,18 @@ import java.util.Locale;
  * 
  * @author Matthias Eichner
  */
-public abstract class DateUtils {
+public final class DateUtils {
 
-    public static ThreadLocal<Granularity> currentGranularity;
+    private static final ThreadLocal<Granularity> CURRENT_GRANULARITY;
 
-    public static ZoneId UTC_ZONE;
+    public static final ZoneId UTC_ZONE;
 
-    public static DateTimeFormatter UTC_DAY;
+    public static final DateTimeFormatter UTC_DAY;
 
-    public static DateTimeFormatter UTC_SECOND;
+    public static final DateTimeFormatter UTC_SECOND;
 
     static {
-        currentGranularity = ThreadLocal.withInitial(() -> Granularity.YYYY_MM_DD);
+        CURRENT_GRANULARITY = ThreadLocal.withInitial(() -> Granularity.YYYY_MM_DD);
         UTC_ZONE = ZoneId.of("UTC").normalized();
         UTC_DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.ROOT).withZone(UTC_ZONE);
         UTC_SECOND = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.ROOT).withZone(UTC_ZONE);
@@ -39,7 +39,7 @@ public abstract class DateUtils {
      *            the granularity to set
      */
     public static void setGranularity(Granularity granularity) {
-        currentGranularity.set(granularity);
+        CURRENT_GRANULARITY.set(granularity);
     }
 
     /**
@@ -48,7 +48,7 @@ public abstract class DateUtils {
      * @return the date granularity
      */
     public static Granularity getGranularity() {
-        return currentGranularity.get();
+        return CURRENT_GRANULARITY.get();
     }
 
     /**
@@ -254,6 +254,9 @@ public abstract class DateUtils {
     public static boolean between(Instant isBetween, Instant from, Instant until) {
         return isBetween != null && (from == null || isBetween.isAfter(from)) && (until == null || isBetween
             .isBefore(until));
+    }
+
+    private DateUtils() {
     }
 
 }

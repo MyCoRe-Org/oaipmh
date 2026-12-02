@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
+
 /**
  * Thrown if the {@link MetadataFormat} identified by the value given for the metadataPrefix argument
  * is not supported by the item or by the repository.
@@ -7,6 +9,7 @@ package org.mycore.oai.pmh;
  * @author Matthias Eichner
  */
 public class CannotDisseminateFormatException extends OAIException {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String metadataPrefix;
@@ -40,7 +43,7 @@ public class CannotDisseminateFormatException extends OAIException {
 
     @Override
     public ErrorCode getCode() {
-        return ErrorCode.cannotDisseminateFormat;
+        return ErrorCode.CANNOT_DISSEMINATE_FORMAT;
     }
 
     @Override

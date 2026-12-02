@@ -15,7 +15,7 @@ public class HarvesterConfig {
     private Map<String, Class<? extends Description>> descriptionMap;
 
     public HarvesterConfig() {
-        this.descriptionMap = new HashMap<String, Class<? extends Description>>();
+        this.descriptionMap = new HashMap<>();
     }
 
     /**

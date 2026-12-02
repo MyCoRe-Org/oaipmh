@@ -102,6 +102,7 @@ public class Record {
         return this.aboutList;
     }
 
+    @Override
     public int hashCode() {
         return this.header.hashCode();
     }

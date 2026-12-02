@@ -10,7 +10,7 @@ import org.jdom2.output.DOMOutputter;
  * 
  * @author Matthias Eichner
  */
-public abstract class OAIUtils {
+public final class OAIUtils {
 
     /**
      * Checks if the identifier is valid. For more information see <a
@@ -51,8 +51,7 @@ public abstract class OAIUtils {
      */
     public static org.w3c.dom.Element jdomToDOM(Element jdomElement) throws JDOMException {
         DOMOutputter outputter = new DOMOutputter();
-        org.w3c.dom.Element element = outputter.output(jdomElement);
-        return element;
+        return outputter.output(jdomElement);
     }
 
     /**
@@ -65,5 +64,8 @@ public abstract class OAIUtils {
         DOMBuilder builder = new DOMBuilder();
         return builder.build(domElement);
     }
-}
 
+    private OAIUtils() {
+    }
+
+}

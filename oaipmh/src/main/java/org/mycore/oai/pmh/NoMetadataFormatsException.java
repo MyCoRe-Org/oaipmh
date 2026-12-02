@@ -1,11 +1,14 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
+
 /**
  * Thrown if there are no metadata formats available for the specified item.
  * 
  * @author Matthias Eichner
  */
 public class NoMetadataFormatsException extends OAIException {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String id;
@@ -31,7 +34,7 @@ public class NoMetadataFormatsException extends OAIException {
 
     @Override
     public ErrorCode getCode() {
-        return ErrorCode.noMetadataFormats;
+        return ErrorCode.NO_METADATA_FORMATS;
     }
 
     @Override

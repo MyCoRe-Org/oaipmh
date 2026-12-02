@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
+
 /**
  * Thrown if the value of the identifier argument is unknown or illegal in this
  * repository.
@@ -7,6 +9,7 @@ package org.mycore.oai.pmh;
  * @author Matthias Eichner
  */
 public class IdDoesNotExistException extends OAIException {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String id;
@@ -23,7 +26,7 @@ public class IdDoesNotExistException extends OAIException {
 
     @Override
     public ErrorCode getCode() {
-        return ErrorCode.idDoesNotExist;
+        return ErrorCode.ID_DOES_NOT_EXIST;
     }
 
     public IdDoesNotExistException setMessage(String message) {

@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
+
 /**
  * Thrown if the value of the resumptionToken argument is invalid or expired.
  * 
@@ -7,6 +9,7 @@ package org.mycore.oai.pmh;
  *
  */
 public class BadResumptionTokenException extends OAIException {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String resumptionToken;
@@ -40,7 +43,7 @@ public class BadResumptionTokenException extends OAIException {
 
     @Override
     public ErrorCode getCode() {
-        return ErrorCode.badResumptionToken;
+        return ErrorCode.BAD_RESUMPTION_TOKEN;
     }
 
 }

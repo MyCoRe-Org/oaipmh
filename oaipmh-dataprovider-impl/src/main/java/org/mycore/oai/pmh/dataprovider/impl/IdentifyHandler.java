@@ -18,7 +18,7 @@
 
 package org.mycore.oai.pmh.dataprovider.impl;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import org.jdom2.JDOMException;
@@ -44,7 +44,7 @@ public class IdentifyHandler extends JAXBVerbHandler {
 
     @Override
     public Map<Argument, ArgumentType> getArgumentMap() {
-        return new HashMap<>();
+        return new EnumMap<>(Argument.class);
     }
 
     @Override

@@ -34,9 +34,9 @@ import org.mycore.oai.pmh.jaxb.MetadataType;
 import org.mycore.oai.pmh.jaxb.RecordType;
 import org.mycore.oai.pmh.jaxb.StatusType;
 
-public abstract class JAXBUtils {
+public final class JAXBUtils {
 
-    protected final static Logger LOGGER = LogManager.getLogger(JAXBUtils.class);
+    private static final Logger LOGGER = LogManager.getLogger();
 
     public static RecordType toJAXBRecord(Record record, Identify identify) {
         RecordType recordType = new RecordType();
@@ -81,6 +81,9 @@ public abstract class JAXBUtils {
             headerType.getSetSpec().add(set.getSpec());
         }
         return headerType;
+    }
+
+    private JAXBUtils() {
     }
 
 }

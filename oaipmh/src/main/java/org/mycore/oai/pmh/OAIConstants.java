@@ -7,7 +7,7 @@ import org.jdom2.Namespace;
  * 
  * @author Matthias Eichner
  */
-public abstract class OAIConstants {
+public final class OAIConstants {
 
     public final static Namespace NS_XSI = Namespace.getNamespace("xsi", "http://www.w3.org/2001/XMLSchema-instance");
 
@@ -41,5 +41,8 @@ public abstract class OAIConstants {
     public final static String SCHEMA_LOC_OAI_DC = NS_OAI_DC.getURI() + " " + SCHEMA_DC;
 
     public static final String XML_OAI_ROOT = "OAI-PMH";
+
+    private OAIConstants() {
+    }
 
 }

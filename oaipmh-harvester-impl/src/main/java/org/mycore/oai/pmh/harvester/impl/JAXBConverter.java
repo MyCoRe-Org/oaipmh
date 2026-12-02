@@ -69,7 +69,7 @@ import org.w3c.dom.Element;
 
 public class JAXBConverter {
 
-    private static Logger LOGGER = LogManager.getLogger();
+    private static final Logger LOGGER = LogManager.getLogger();
 
     private HarvesterConfig config;
 
@@ -79,7 +79,7 @@ public class JAXBConverter {
 
     protected void handleOAIException(OAIPMHtype oaipmh) throws OAIException {
         List<OAIPMHerrorType> errorList = oaipmh.getError();
-        if (errorList.size() <= 0) {
+        if (errorList.isEmpty()) {
             return;
         }
         OAIPMHerrorType firstError = errorList.get(0);
@@ -115,7 +115,7 @@ public class JAXBConverter {
         // create new identify
         SimpleIdentify id = new SimpleIdentify();
         id.setBaseURL(idType.getBaseURL());
-        id.setDeletedRecordPolicy(DeletedRecordPolicy.get(idType.getDeletedRecord().name()));
+        id.setDeletedRecordPolicy(DeletedRecordPolicy.fromValue(idType.getDeletedRecord().value()));
         id.setEarliestDatestamp(idType.getEarliestDatestamp());
         id.setGranularity(Granularity.valueOf(idType.getGranularity().name()));
         id.setProtocolVersion(idType.getProtocolVersion());

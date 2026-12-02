@@ -1,6 +1,7 @@
 package org.mycore.oai.pmh.harvester;
 
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,7 +17,7 @@ import org.mycore.oai.pmh.OAIIdentifierDescription;
  * 
  * @author Matthias Eichner
  */
-public abstract class HarvesterBuilder {
+public final class HarvesterBuilder {
 
     private static HarvesterFactory harvesterFactory;
 
@@ -54,8 +55,8 @@ public abstract class HarvesterBuilder {
     public static Harvester createNewInstance(String baseURL, HarvesterConfig config) {
         URL oaiURL;
         try {
-            oaiURL = new URL(baseURL);
-        } catch (MalformedURLException e) {
+            oaiURL = URI.create(baseURL).toURL();
+        } catch (MalformedURLException | IllegalArgumentException e) {
             throw new HarvestException(e);
         }
         return getHarvesterFactory()
@@ -84,6 +85,9 @@ public abstract class HarvesterBuilder {
      */
     public static HarvesterConfig getDefaultConfig() {
         return defaultConfig;
+    }
+
+    private HarvesterBuilder() {
     }
 
 }

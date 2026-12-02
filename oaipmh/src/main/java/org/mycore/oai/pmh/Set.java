@@ -90,6 +90,11 @@ public class Set {
     }
 
     @Override
+    public int hashCode() {
+        return this.spec.hashCode();
+    }
+
+    @Override
     public String toString() {
         String name = this.name != null ? " (" + this.name + ")" : "";
         return this.spec + name;

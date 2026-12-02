@@ -15,7 +15,7 @@ import org.mycore.oai.pmh.Verb;
  */
 public abstract class OAIBaseProvider<V extends OAIVerbHandler<?>> implements OAIProvider {
 
-    private static Logger LOGGER = LogManager.getLogger();
+    private static final Logger LOGGER = LogManager.getLogger();
 
     protected OAIAdapter oaiAdapter;
 
@@ -36,7 +36,7 @@ public abstract class OAIBaseProvider<V extends OAIVerbHandler<?>> implements OA
             // get verb handler
             V verbHandler;
             try {
-                Verb verb = Verb.valueOf(request.getVerb());
+                Verb verb = Verb.fromValue(request.getVerb());
                 verbHandler = getVerbHandler(verb);
             } catch (BadVerbException exc) {
                 return getErrorResponse(exc, request);
@@ -56,7 +56,8 @@ public abstract class OAIBaseProvider<V extends OAIVerbHandler<?>> implements OA
                 return getErrorResponse(oaiExc, request);
             }
         } finally {
-            LOGGER.info("OAI-PMH request {} took {}ms to process.", request, System.currentTimeMillis() - startTime);
+            long duration = System.currentTimeMillis() - startTime;
+            LOGGER.info("OAI-PMH request {} took {}ms to process.", request, duration);
         }
     }
 

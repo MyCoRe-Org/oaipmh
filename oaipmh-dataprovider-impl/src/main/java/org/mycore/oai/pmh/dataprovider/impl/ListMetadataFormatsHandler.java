@@ -18,12 +18,10 @@
 
 package org.mycore.oai.pmh.dataprovider.impl;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.mycore.oai.pmh.Argument;
 import org.mycore.oai.pmh.MetadataFormat;
 import org.mycore.oai.pmh.OAIConstants;
@@ -38,13 +36,10 @@ import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 
 public class ListMetadataFormatsHandler extends JAXBVerbHandler {
 
-    protected final static Logger LOGGER = LogManager.getLogger(ListMetadataFormatsHandler.class);
-
-    private static Map<Argument, ArgumentType> ARGUMENT_MAP;
+    private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
 
     static {
-        ARGUMENT_MAP = new HashMap<>();
-        ARGUMENT_MAP.put(Argument.identifier, ArgumentType.optional);
+        ARGUMENT_MAP.put(Argument.IDENTIFIER, ArgumentType.OPTIONAL);
     }
 
     @Override

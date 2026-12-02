@@ -51,20 +51,20 @@ public class JAXBOAIProvider extends OAIBaseProvider<JAXBVerbHandler> {
 
     @Override
     protected JAXBVerbHandler getVerbHandler(Verb verb) throws BadVerbException {
-        if (Verb.GetRecord.equals(verb)) {
+        if (Verb.GET_RECORD.equals(verb)) {
             return new GetRecordHandler(this.getAdapter());
-        } else if (Verb.Identify.equals(verb)) {
+        } else if (Verb.IDENTIFY.equals(verb)) {
             return new IdentifyHandler(this.getAdapter());
-        } else if (Verb.ListIdentifiers.equals(verb)) {
+        } else if (Verb.LIST_IDENTIFIERS.equals(verb)) {
             return new ListIdentifiersHandler(this.getAdapter());
-        } else if (Verb.ListMetadataFormats.equals(verb)) {
+        } else if (Verb.LIST_METADATA_FORMATS.equals(verb)) {
             return new ListMetadataFormatsHandler(this.getAdapter());
-        } else if (Verb.ListRecords.equals(verb)) {
+        } else if (Verb.LIST_RECORDS.equals(verb)) {
             return new ListRecordsHandler(this.getAdapter());
-        } else if (Verb.ListSets.equals(verb)) {
+        } else if (Verb.LIST_SETS.equals(verb)) {
             return new ListSetsHandler(this.getAdapter());
         }
-        throw new BadVerbException(verb.name());
+        throw new BadVerbException(verb.value());
     }
 
     @Override
@@ -103,7 +103,7 @@ public class JAXBOAIProvider extends OAIBaseProvider<JAXBVerbHandler> {
 
     protected OAIPMHerrorType getError(ErrorCode errorCode, String errorDescription) {
         OAIPMHerrorType error = new OAIPMHerrorType();
-        error.setCode(OAIPMHerrorcodeType.fromValue(errorCode.name()));
+        error.setCode(OAIPMHerrorcodeType.fromValue(errorCode.value()));
         error.setValue(errorDescription);
         return error;
     }

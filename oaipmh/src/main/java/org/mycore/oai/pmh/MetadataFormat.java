@@ -73,25 +73,21 @@ public class MetadataFormat {
         return this.namespace.getURI();
     }
 
+    @Override
     public int hashCode() {
         return namespace.hashCode();
     }
 
+    @Override
     public boolean equals(Object obj) {
-        if (super.equals(obj)) {
-            return true;
-        } else if (obj == null) {
-            return false;
-        } else if (!(obj instanceof MetadataFormat)) {
-            return false;
-        } else {
-            return ((MetadataFormat) obj).namespace.equals(this.namespace);
-        }
+        return super.equals(obj)
+            || obj instanceof MetadataFormat other && other.namespace.equals(this.namespace);
     }
 
     /* (non-Javadoc)
      * @see java.lang.Object#toString()
      */
+    @Override
     public String toString() {
         return namespace.getPrefix() + " (" + this.namespace.getURI() + ")";
     }

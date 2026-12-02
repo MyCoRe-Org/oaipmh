@@ -22,7 +22,7 @@ import org.mycore.oai.pmh.Set;
  *
  * @author Matthias Eichner
  */
-public abstract class HarvesterUtil {
+public final class HarvesterUtil {
 
     /**
      * Gets all records.
@@ -95,6 +95,9 @@ public abstract class HarvesterUtil {
         return StreamSupport.stream(new OAISpliterator<>(supplier), false);
     }
 
+    private HarvesterUtil() {
+    }
+
     /**
      * Spliterator for oai.
      */
@@ -118,7 +121,7 @@ public abstract class HarvesterUtil {
             if (dataList != null) {
                 if (dataList.isEmpty()) {
                     try {
-                        getNextChunk();
+                        loadNextChunk();
                     } catch (OAIException e) {
                         throw new HarvestException(e);
                     }
@@ -140,14 +143,14 @@ public abstract class HarvesterUtil {
                 // use an iterative and not recursive approach
                 while (dataList != null) {
                     dataList.forEach(action::accept);
-                    getNextChunk();
+                    loadNextChunk();
                 }
             } catch (OAIException exc) {
                 throw new HarvestException(exc);
             }
         }
 
-        private void getNextChunk() throws OAIException {
+        private void loadNextChunk() throws OAIException {
             dataList = dataList.isResumptionTokenSet() ? this.supplier.list(dataList.getResumptionToken()) : null;
         }
 
@@ -163,7 +166,7 @@ public abstract class HarvesterUtil {
 
         @Override
         public int characteristics() {
-            return Spliterator.ORDERED | Spliterator.IMMUTABLE | Spliterator.NONNULL;
+            return ORDERED | IMMUTABLE | NONNULL;
         }
 
     }
@@ -204,11 +207,13 @@ public abstract class HarvesterUtil {
             super(harvester, metadataPrefix, from, until, setSpec);
         }
 
+        @Override
         public OAIDataList<Record> list() throws BadArgumentException, CannotDisseminateFormatException,
             NoRecordsMatchException, NoSetHierarchyException, HarvestException {
             return this.harvester.listRecords(this.metadataPrefix, this.from, this.until, this.setSpec);
         }
 
+        @Override
         public OAIDataList<Record> list(ResumptionToken resumptionToken) throws BadResumptionTokenException {
             return this.harvester.listRecords(resumptionToken.getToken());
         }
@@ -222,11 +227,13 @@ public abstract class HarvesterUtil {
             super(harvester, metadataPrefix, from, until, setSpec);
         }
 
+        @Override
         public OAIDataList<Header> list() throws BadArgumentException, CannotDisseminateFormatException,
             NoRecordsMatchException, NoSetHierarchyException, HarvestException {
             return this.harvester.listIdentifiers(this.metadataPrefix, this.from, this.until, this.setSpec);
         }
 
+        @Override
         public OAIDataList<Header> list(ResumptionToken resumptionToken) throws BadResumptionTokenException {
             return this.harvester.listIdentifiers(resumptionToken.getToken());
         }

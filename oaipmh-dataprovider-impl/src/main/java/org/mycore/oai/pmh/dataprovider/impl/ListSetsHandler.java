@@ -18,7 +18,7 @@
 
 package org.mycore.oai.pmh.dataprovider.impl;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import org.jdom2.JDOMException;
@@ -39,11 +39,10 @@ import org.mycore.oai.pmh.jaxb.SetType;
 
 public class ListSetsHandler extends ListRequestsHandler {
 
-    private static Map<Argument, ArgumentType> ARGUMENT_MAP;
+    private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
 
     static {
-        ARGUMENT_MAP = new HashMap<>();
-        ARGUMENT_MAP.put(Argument.resumptionToken, ArgumentType.exclusive);
+        ARGUMENT_MAP.put(Argument.RESUMPTION_TOKEN, ArgumentType.EXCLUSIVE);
     }
 
     @Override

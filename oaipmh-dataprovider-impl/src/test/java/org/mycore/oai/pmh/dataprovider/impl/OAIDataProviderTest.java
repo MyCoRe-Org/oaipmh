@@ -36,9 +36,9 @@ public class OAIDataProviderTest {
     public void getRecord() throws BadArgumentException {
         SimpleOAIAdapter oaiAdapter = new SimpleOAIAdapter();
         OAIProvider oaiProvider = new JAXBOAIProvider(oaiAdapter);
-        OAIRequest req = new OAIRequest(Verb.GetRecord.name());
-        req.setArgument(Argument.identifier, oaiAdapter.modsRecord.getHeader().getId());
-        req.setArgument(Argument.metadataPrefix, oaiAdapter.modsFormat.getPrefix());
+        OAIRequest req = new OAIRequest(Verb.GET_RECORD.value());
+        req.setArgument(Argument.IDENTIFIER, oaiAdapter.modsRecord.getHeader().getId());
+        req.setArgument(Argument.METADATA_PREFIX, oaiAdapter.modsFormat.getPrefix());
         OAIResponse response = oaiProvider.handleRequest(req);
 
         assertTrue(response.toString().contains("<identifier>oai:sample.de:modsrecord</identifier>"));
@@ -50,7 +50,7 @@ public class OAIDataProviderTest {
     public void identify() {
         SimpleOAIAdapter oaiAdapter = new SimpleOAIAdapter();
         OAIProvider oaiProvider = new JAXBOAIProvider(oaiAdapter);
-        OAIRequest req = new OAIRequest(Verb.Identify.name());
+        OAIRequest req = new OAIRequest(Verb.IDENTIFY.value());
         OAIResponse response = oaiProvider.handleRequest(req);
 
         assertTrue(response.toString().contains("<repositoryIdentifier>sample.de</repositoryIdentifier>"));
@@ -62,9 +62,9 @@ public class OAIDataProviderTest {
     public void listIdentifiers() throws Exception {
         SimpleOAIAdapter oaiAdapter = new SimpleOAIAdapter();
         OAIProvider oaiProvider = new JAXBOAIProvider(oaiAdapter);
-        OAIRequest req = new OAIRequest(Verb.ListIdentifiers.name());
-        req.setArgument(Argument.metadataPrefix, oaiAdapter.modsFormat.getPrefix());
-        req.setArgument(Argument.set, oaiAdapter.set1.getSpec());
+        OAIRequest req = new OAIRequest(Verb.LIST_IDENTIFIERS.value());
+        req.setArgument(Argument.METADATA_PREFIX, oaiAdapter.modsFormat.getPrefix());
+        req.setArgument(Argument.SET, oaiAdapter.set1.getSpec());
         OAIResponse response = oaiProvider.handleRequest(req);
 
         assertTrue(response.toString().contains("<identifier>oai:sample.de:modsrecord</identifier>"));
@@ -76,7 +76,7 @@ public class OAIDataProviderTest {
     public void listMetadataFormats() {
         SimpleOAIAdapter oaiAdapter = new SimpleOAIAdapter();
         OAIProvider oaiProvider = new JAXBOAIProvider(oaiAdapter);
-        OAIRequest req = new OAIRequest(Verb.ListMetadataFormats.name());
+        OAIRequest req = new OAIRequest(Verb.LIST_METADATA_FORMATS.value());
         OAIResponse response = oaiProvider.handleRequest(req);
 
         assertTrue(response.toString().contains("<metadataPrefix>oai_dc</metadataPrefix>"));
@@ -88,9 +88,9 @@ public class OAIDataProviderTest {
     public void listRecords() throws Exception {
         SimpleOAIAdapter oaiAdapter = new SimpleOAIAdapter();
         OAIProvider oaiProvider = new JAXBOAIProvider(oaiAdapter);
-        OAIRequest req = new OAIRequest(Verb.ListRecords.name());
-        req.setArgument(Argument.metadataPrefix, oaiAdapter.modsFormat.getPrefix());
-        req.setArgument(Argument.until, "2010-11-11");
+        OAIRequest req = new OAIRequest(Verb.LIST_RECORDS.value());
+        req.setArgument(Argument.METADATA_PREFIX, oaiAdapter.modsFormat.getPrefix());
+        req.setArgument(Argument.UNTIL, "2010-11-11");
         OAIResponse response = oaiProvider.handleRequest(req);
 
         assertTrue(response.toString().contains("<identifier>oai:sample.de:modsrecord</identifier>"));
@@ -100,7 +100,7 @@ public class OAIDataProviderTest {
         print(response);
 
         // test from > until
-        req.setArgument(Argument.from, "2012-01-01");
+        req.setArgument(Argument.FROM, "2012-01-01");
         response = oaiProvider.handleRequest(req);
         assertTrue(response.toString().contains("<error code=\"badArgument\">"));
 
@@ -111,7 +111,7 @@ public class OAIDataProviderTest {
     public void listSets() {
         SimpleOAIAdapter oaiAdapter = new SimpleOAIAdapter();
         OAIProvider oaiProvider = new JAXBOAIProvider(oaiAdapter);
-        OAIRequest req = new OAIRequest(Verb.ListSets.name());
+        OAIRequest req = new OAIRequest(Verb.LIST_SETS.value());
         OAIResponse response = oaiProvider.handleRequest(req);
 
         assertTrue(response.toString().contains("<setSpec>sampleset1</setSpec>"));
@@ -120,7 +120,7 @@ public class OAIDataProviderTest {
     }
 
     private void print(OAIResponse response) {
-        LogManager.getLogger().info(response.toString(Format.formatted));
+        LogManager.getLogger().info(response.toString(Format.FORMATTED));
     }
 
 }

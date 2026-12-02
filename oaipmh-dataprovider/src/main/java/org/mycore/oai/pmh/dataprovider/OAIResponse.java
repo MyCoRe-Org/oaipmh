@@ -12,7 +12,7 @@ import org.jdom2.JDOMException;
 public interface OAIResponse {
 
     enum Format {
-        unformatted, formatted
+        UNFORMATTED, FORMATTED
     }
 
     /**
@@ -28,6 +28,7 @@ public interface OAIResponse {
      * 
      * @return oai pmh response as string
      */
+    @Override
     String toString();
 
     /**
