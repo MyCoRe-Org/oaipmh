@@ -3,6 +3,7 @@ package org.mycore.oai.pmh;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Contains the unique identifier of the item and properties necessary for selective harvesting.
@@ -11,15 +12,56 @@ import java.util.List;
  */
 public class Header {
 
+    /**
+     * Status of a record.
+     */
     public enum Status {
-        deleted
+
+        /** The record has been deleted. */
+        DELETED("deleted");
+
+        private final String value;
+
+        Status(String value) {
+            this.value = value;
+        }
+
+        /**
+         * Returns the header status as written in OAI-PMH requests and responses.
+         *
+         * @return the value, e.g. <code>deleted</code>
+         */
+        public String value() {
+            return value;
+        }
+
+        /**
+         * Returns the constant for a header status as written in OAI-PMH requests and responses.
+         *
+         * @param value the value, e.g. <code>deleted</code>
+         * @return the matching constant
+         * @throws IllegalArgumentException if no constant matches the value
+         */
+        public static Status fromValue(String value) {
+            for (Status constant : values()) {
+                if (constant.value.equals(value)) {
+                    return constant;
+                }
+            }
+            throw new IllegalArgumentException("Unknown header status: " + value);
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
     }
 
-    private String id;
+    private final String id;
 
-    private Instant datestamp;
+    private final Instant datestamp;
 
-    private List<Set> setList;
+    private final List<Set> setList;
 
     private Status status;
 
@@ -88,7 +130,7 @@ public class Header {
      * @param deleted if the header/record is deleted
      */
     public void setDeleted(boolean deleted) {
-        this.status = deleted ? Status.deleted : null;
+        this.status = deleted ? Status.DELETED : null;
     }
 
     /**
@@ -97,13 +139,18 @@ public class Header {
      * @return true if deleted, otherwise false
      */
     public boolean isDeleted() {
-        return this.status != null && this.status.equals(Status.deleted);
+        return this.status != null && this.status.equals(Status.DELETED);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof Header other && Objects.equals(this.id, other.id)
+            && Objects.equals(this.datestamp, other.datestamp) && Objects.equals(this.status, other.status);
     }
 
     @Override
     public int hashCode() {
-        int statusCode = this.status != null ? this.status.hashCode() : 0;
-        return this.id.hashCode() + this.datestamp.hashCode() + statusCode;
+        return Objects.hash(this.id, this.datestamp, this.status);
     }
 
     @Override

@@ -18,7 +18,7 @@
 
 package org.mycore.oai.pmh.dataprovider.impl;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import org.jdom2.JDOMException;
@@ -36,15 +36,23 @@ import org.mycore.oai.pmh.jaxb.GranularityType;
 import org.mycore.oai.pmh.jaxb.IdentifyType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 
+/**
+ * Handles the OAI-PMH <code>Identify</code> verb.
+ */
 public class IdentifyHandler extends JAXBVerbHandler {
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public IdentifyHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }
 
     @Override
     public Map<Argument, ArgumentType> getArgumentMap() {
-        return new HashMap<>();
+        return new EnumMap<>(Argument.class);
     }
 
     @Override

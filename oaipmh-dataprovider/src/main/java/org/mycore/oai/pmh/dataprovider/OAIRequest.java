@@ -6,7 +6,7 @@ import java.time.LocalTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -27,8 +27,16 @@ import org.mycore.oai.pmh.OAIUtils;
  */
 public class OAIRequest {
 
+    /**
+     * Describes how an argument is used by a verb.
+     */
     public enum ArgumentType {
-        optional, required, exclusive
+        /** The argument may be present. */
+        OPTIONAL,
+        /** The argument must be present. */
+        REQUIRED,
+        /** The argument may be present, but then it must be the only argument besides the verb. */
+        EXCLUSIVE
     }
 
     private String verb;
@@ -47,34 +55,75 @@ public class OAIRequest {
 
     private BadArgumentException badArgumentException;
 
+    /**
+     * Returns the verb of this request.
+     *
+     * @return the verb
+     */
     public String getVerb() {
         return verb;
     }
 
+    /**
+     * Returns the identifier argument.
+     *
+     * @return the identifier or null if not set
+     */
     public String getIdentifier() {
         return identifier;
     }
 
+    /**
+     * Returns the metadataPrefix argument.
+     *
+     * @return the metadata prefix or null if not set
+     */
     public String getMetadataPrefix() {
         return metadataPrefix;
     }
 
+    /**
+     * Returns the from argument as passed in the request.
+     *
+     * @return the from date as string or null if not set
+     */
     public String getFromAsString() {
         return this.from;
     }
 
+    /**
+     * Returns the until argument as passed in the request.
+     *
+     * @return the until date as string or null if not set
+     */
     public String getUntilAsString() {
         return this.until;
     }
 
+    /**
+     * Returns the parsed from argument.
+     *
+     * @return the from date or null if not set
+     */
     public Instant getFrom() {
         return DateUtils.parse(this.from);
     }
 
+    /**
+     * Returns the parsed until argument.
+     *
+     * @return the until date or null if not set
+     */
     public Instant getUntil() {
         return DateUtils.parse(this.until);
     }
 
+    /**
+     * Returns the until argument as inclusive upper bound. If the until date has day granularity,
+     * the end of that day (UTC) is returned.
+     *
+     * @return the calculated until date or null if not set
+     */
     public Instant getUntilCalculated() {
         if (this.until == null) {
             return null;
@@ -86,10 +135,20 @@ public class OAIRequest {
         return getUntil();
     }
 
+    /**
+     * Returns the resumptionToken argument.
+     *
+     * @return the resumption token or null if not set
+     */
     public String getResumptionToken() {
         return resumptionToken;
     }
 
+    /**
+     * Returns the set argument.
+     *
+     * @return the set spec or null if not set
+     */
     public String getSet() {
         return set;
     }
@@ -110,30 +169,30 @@ public class OAIRequest {
      */
     public OAIRequest(Map<String, List<String>> parameterMap) {
         try {
-            this.setArgument(Argument.verb, parameterMap.get(Argument.verb.name()));
-            this.setArgument(Argument.identifier, parameterMap.get(Argument.identifier.name()));
-            this.setArgument(Argument.metadataPrefix, parameterMap.get(Argument.metadataPrefix.name()));
-            this.setArgument(Argument.from, parameterMap.get(Argument.from.name()));
-            this.setArgument(Argument.until, parameterMap.get(Argument.until.name()));
-            this.setArgument(Argument.set, parameterMap.get(Argument.set.name()));
-            this.setArgument(Argument.resumptionToken, parameterMap.get(Argument.resumptionToken.name()));
+            this.setArgument(Argument.VERB, parameterMap.get(Argument.VERB.value()));
+            this.setArgument(Argument.IDENTIFIER, parameterMap.get(Argument.IDENTIFIER.value()));
+            this.setArgument(Argument.METADATA_PREFIX, parameterMap.get(Argument.METADATA_PREFIX.value()));
+            this.setArgument(Argument.FROM, parameterMap.get(Argument.FROM.value()));
+            this.setArgument(Argument.UNTIL, parameterMap.get(Argument.UNTIL.value()));
+            this.setArgument(Argument.SET, parameterMap.get(Argument.SET.value()));
+            this.setArgument(Argument.RESUMPTION_TOKEN, parameterMap.get(Argument.RESUMPTION_TOKEN.value()));
         } catch (BadArgumentException bae) {
             // is temporary stored until checkBadArgument is called
             this.badArgumentException = bae;
             return;
         }
         // check invalid parameters
-        parameterMap.remove(Argument.verb.name());
-        parameterMap.remove(Argument.identifier.name());
-        parameterMap.remove(Argument.metadataPrefix.name());
-        parameterMap.remove(Argument.from.name());
-        parameterMap.remove(Argument.until.name());
-        parameterMap.remove(Argument.set.name());
-        parameterMap.remove(Argument.resumptionToken.name());
+        parameterMap.remove(Argument.VERB.value());
+        parameterMap.remove(Argument.IDENTIFIER.value());
+        parameterMap.remove(Argument.METADATA_PREFIX.value());
+        parameterMap.remove(Argument.FROM.value());
+        parameterMap.remove(Argument.UNTIL.value());
+        parameterMap.remove(Argument.SET.value());
+        parameterMap.remove(Argument.RESUMPTION_TOKEN.value());
         if (!parameterMap.isEmpty()) {
             Set<String> set = parameterMap.keySet();
             // is temporary stored until checkBadArgument is called
-            this.badArgumentException = new BadArgumentException(Type.invalid, set.toArray(new String[0]));
+            this.badArgumentException = new BadArgumentException(Type.INVALID, set.toArray(new String[0]));
         }
     }
 
@@ -141,7 +200,7 @@ public class OAIRequest {
         if (valueList == null || valueList.isEmpty()) {
             return;
         } else if (valueList.size() > 1) {
-            throw new BadArgumentException(Type.repeated, arg.name());
+            throw new BadArgumentException(Type.REPEATED, arg.value());
         }
         this.setArgument(arg, valueList.get(0));
     }
@@ -154,22 +213,22 @@ public class OAIRequest {
      * @throws BadArgumentException if the argument is invalid
      */
     public void setArgument(Argument arg, String value) throws BadArgumentException {
-        if (Argument.verb.equals(arg)) {
+        if (Argument.VERB.equals(arg)) {
             this.verb = value;
-        } else if (Argument.identifier.equals(arg)) {
+        } else if (Argument.IDENTIFIER.equals(arg)) {
             this.identifier = value;
-        } else if (Argument.metadataPrefix.equals(arg)) {
+        } else if (Argument.METADATA_PREFIX.equals(arg)) {
             this.metadataPrefix = value;
-        } else if (Argument.from.equals(arg)) {
+        } else if (Argument.FROM.equals(arg)) {
             this.from = value;
-        } else if (Argument.until.equals(arg)) {
+        } else if (Argument.UNTIL.equals(arg)) {
             this.until = value;
-        } else if (Argument.set.equals(arg)) {
+        } else if (Argument.SET.equals(arg)) {
             this.set = value;
-        } else if (Argument.resumptionToken.equals(arg)) {
+        } else if (Argument.RESUMPTION_TOKEN.equals(arg)) {
             this.resumptionToken = value;
         } else {
-            throw new BadArgumentException(BadArgumentException.Type.invalid, arg.name());
+            throw new BadArgumentException(BadArgumentException.Type.INVALID, arg.value());
         }
     }
 
@@ -179,6 +238,7 @@ public class OAIRequest {
      * it manually. 
      *
      * @param argMap map of valid arguments and argument types of the current verb
+     * @param oaiAdapter the adapter used to check dates and identifiers against the repository description
      * @throws BadArgumentException if the request contains a bad argument
      */
     public void checkBadArgument(Map<Argument, ArgumentType> argMap, OAIAdapter oaiAdapter)
@@ -202,26 +262,26 @@ public class OAIRequest {
             Argument arg = entry.getKey();
             ArgumentType type = entry.getValue();
             // check for required
-            if (type.equals(ArgumentType.required) && !requestArgCollection.contains(arg)) {
+            if (type.equals(ArgumentType.REQUIRED) && !requestArgCollection.contains(arg)) {
                 missingArgumentList.add(arg);
             }
             // check for exclusive
-            if (type.equals(ArgumentType.exclusive) && requestArgCollection.contains(arg)) {
+            if (type.equals(ArgumentType.EXCLUSIVE) && requestArgCollection.contains(arg)) {
                 exclusiveArgument = arg;
             }
         }
         // exclusive
         if (exclusiveArgument != null) {
             if (requestArgCollection.size() != 1) {
-                ArrayList<Argument> tempList = new ArrayList<>(requestArgCollection);
+                List<Argument> tempList = new ArrayList<>(requestArgCollection);
                 tempList.remove(exclusiveArgument);
-                throw new BadArgumentException(Type.invalid, toStringArray(tempList));
+                throw new BadArgumentException(Type.INVALID, toStringArray(tempList));
             }
         } else {
             // required
             int missArgSize = missingArgumentList.size();
             if (missArgSize > 0) {
-                throw new BadArgumentException(Type.missing, toStringArray(missingArgumentList));
+                throw new BadArgumentException(Type.MISSING, toStringArray(missingArgumentList));
             }
         }
     }
@@ -242,10 +302,10 @@ public class OAIRequest {
         Instant until = null;
         Granularity granularity = identify.getGranularity();
         if (isFromDateSet()) {
-            from = checkDate(this.from, granularity, Argument.from);
+            from = checkDate(this.from, granularity, Argument.FROM);
         }
         if (isUntilDateSet()) {
-            until = checkDate(this.until, granularity, Argument.until);
+            until = checkDate(this.until, granularity, Argument.UNTIL);
         }
         if (from != null && until != null) {
             if (from.isAfter(until)) {
@@ -263,7 +323,7 @@ public class OAIRequest {
         Collection<Argument> requestArgCollection) throws BadArgumentException {
         for (Argument requestArgument : requestArgCollection) {
             if (!argMap.containsKey(requestArgument)) {
-                throw new BadArgumentException(Type.invalid, requestArgument.toString());
+                throw new BadArgumentException(Type.INVALID, requestArgument.toString());
             }
         }
     }
@@ -278,43 +338,45 @@ public class OAIRequest {
         try {
             return DateUtils.parse(dateAsString);
         } catch (Exception exc) {
-            throw getBadDateException(dateAsString, reposGranularity, argument);
+            BadArgumentException badDateException = getBadDateException(dateAsString, reposGranularity, argument);
+            badDateException.initCause(exc);
+            throw badDateException;
         }
     }
 
     private BadArgumentException getBadDateException(String dateAsString, Granularity reposGranularity,
         Argument argument) {
-        return new BadArgumentException("Bad argument '" + argument.name() + "': " + dateAsString + ". This repository"
+        return new BadArgumentException("Bad argument '" + argument.value() + "': " + dateAsString + ". This repository"
             + " only supports dates in the form of " + reposGranularity.toString() + ".");
     }
 
     private String[] toStringArray(List<Argument> argList) {
         String[] stringArray = new String[argList.size()];
         for (int i = 0; i < argList.size(); i++) {
-            stringArray[i] = argList.get(i).name();
+            stringArray[i] = argList.get(i).value();
         }
         return stringArray;
     }
 
     private Map<Argument, String> getArguments() {
-        Map<Argument, String> argumentList = new HashMap<>();
+        Map<Argument, String> argumentList = new EnumMap<>(Argument.class);
         if (isIdentifier()) {
-            argumentList.put(Argument.identifier, this.identifier);
+            argumentList.put(Argument.IDENTIFIER, this.identifier);
         }
         if (isMetadataPrefix()) {
-            argumentList.put(Argument.metadataPrefix, this.metadataPrefix);
+            argumentList.put(Argument.METADATA_PREFIX, this.metadataPrefix);
         }
         if (isFromDateSet()) {
-            argumentList.put(Argument.from, this.from);
+            argumentList.put(Argument.FROM, this.from);
         }
         if (isUntilDateSet()) {
-            argumentList.put(Argument.until, this.until);
+            argumentList.put(Argument.UNTIL, this.until);
         }
         if (isSet()) {
-            argumentList.put(Argument.set, this.set);
+            argumentList.put(Argument.SET, this.set);
         }
         if (isResumptionToken()) {
-            argumentList.put(Argument.resumptionToken, this.resumptionToken);
+            argumentList.put(Argument.RESUMPTION_TOKEN, this.resumptionToken);
         }
         return argumentList;
     }
@@ -324,7 +386,7 @@ public class OAIRequest {
         StringBuilder builder = new StringBuilder();
         builder.append("verb: ").append(this.verb).append("; ");
         for (Map.Entry<Argument, String> entry : getArguments().entrySet()) {
-            builder.append(entry.getKey().name()).append(": ").append(entry.getValue()).append("; ");
+            builder.append(entry.getKey().value()).append(": ").append(entry.getValue()).append("; ");
         }
         return builder.toString();
     }

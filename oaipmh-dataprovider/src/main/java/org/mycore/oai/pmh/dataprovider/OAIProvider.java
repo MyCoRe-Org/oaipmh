@@ -23,7 +23,9 @@ public interface OAIProvider {
     OAIAdapter getAdapter();
 
     /**
-     * Returns the adapter associated with this provider.
+     * Sets the adapter associated with this provider.
+     *
+     * @param adapter the adapter
      * @throws IllegalStateException if adapter is already set
      */
     void setAdapter(OAIAdapter adapter) throws IllegalStateException;

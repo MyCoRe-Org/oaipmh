@@ -1,3 +1,6 @@
+/**
+ * JAXB mapping of the OAI-PMH XML schema.
+ */
 module org.mycore.oai.pmh.jaxb {
     requires jakarta.xml.bind;
     requires org.mycore.oai.pmh;

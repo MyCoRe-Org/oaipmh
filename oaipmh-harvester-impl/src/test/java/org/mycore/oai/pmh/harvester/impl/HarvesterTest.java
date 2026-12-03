@@ -31,6 +31,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mycore.oai.pmh.Header;
 import org.mycore.oai.pmh.Identify;
+import org.mycore.oai.pmh.Identify.DeletedRecordPolicy;
 import org.mycore.oai.pmh.MetadataFormat;
 import org.mycore.oai.pmh.OAIDataList;
 import org.mycore.oai.pmh.Record;
@@ -70,7 +71,8 @@ public class HarvesterTest {
         Identify identify = harvester.identify();
         assertEquals("repository name differs", "PUB - Publications at Bielefeld University",
             identify.getRepositoryName());
-        assertEquals("deletion record policy should be 'No'", "Persistent", identify.getDeletedRecordPolicy().name());
+        assertEquals("deletion record policy should be 'persistent'", DeletedRecordPolicy.PERSISTENT,
+            identify.getDeletedRecordPolicy());
     }
 
     @Test

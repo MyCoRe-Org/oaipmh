@@ -27,6 +27,9 @@ import org.mycore.oai.pmh.harvester.Harvester;
 import org.mycore.oai.pmh.harvester.HarvesterConfig;
 import org.mycore.oai.pmh.harvester.HarvesterFactory;
 
+/**
+ * {@link HarvesterFactory} creating {@link JAXBHarvester} instances.
+ */
 public class JAXBHarvesterFactory implements HarvesterFactory {
     @Override public Harvester getHarvester(URL oaiURL, HarvesterConfig config) throws HarvestException {
         try {

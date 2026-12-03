@@ -86,22 +86,43 @@ public class Record {
         this.aboutList = new ArrayList<>();
     }
 
+    /**
+     * Returns the header of the record.
+     *
+     * @return the header
+     */
     public Header getHeader() {
         return this.header;
     }
 
+    /**
+     * Sets the metadata of the record.
+     *
+     * @param metadata the metadata
+     */
     public void setMetadata(Metadata metadata) {
         this.metadata = metadata;
     }
 
+    /**
+     * Returns the metadata of the record.
+     *
+     * @return the metadata, <code>null</code> for deleted records
+     */
     public Metadata getMetadata() {
         return this.metadata;
     }
 
+    /**
+     * Returns the about containers of the record.
+     *
+     * @return modifiable list of about elements
+     */
     public List<Element> getAboutList() {
         return this.aboutList;
     }
 
+    @Override
     public int hashCode() {
         return this.header.hashCode();
     }

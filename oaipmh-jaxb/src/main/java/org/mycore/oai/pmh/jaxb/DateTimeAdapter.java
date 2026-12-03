@@ -27,8 +27,10 @@ import jakarta.xml.bind.annotation.adapters.XmlAdapter;
  * This class is used to marshall and unmarshall {@link Instant} as <a href="http://www.openarchives.org/OAI/2.0/openarchivesprotocol.htm#Dates">dateTime</a>.
  */
 abstract class DateTimeAdapter extends XmlAdapter<String, Instant> {
+    /** Parses a date string into an {@link Instant}. */
     protected final Function<String, Instant> unmarschaller;
 
+    /** Formats an {@link Instant} as date string. */
     protected final Function<Instant, String> marschaller;
 
     DateTimeAdapter(Function<String, Instant> unmarschaller, Function<Instant, String> marschaller) {

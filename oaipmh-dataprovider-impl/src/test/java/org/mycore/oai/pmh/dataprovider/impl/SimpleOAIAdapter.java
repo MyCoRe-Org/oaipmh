@@ -80,7 +80,7 @@ public class SimpleOAIAdapter implements OAIAdapter {
         String baseURL = "www.mycore.de";
         this.earliestDate = DateUtils.parse("2010-10-10");
         String adminMail = "sampleuser@bugmenot.de";
-        this.id = new SimpleTestIdentify(reposName, baseURL, earliestDate, DeletedRecordPolicy.No,
+        this.id = new SimpleTestIdentify(reposName, baseURL, earliestDate, DeletedRecordPolicy.NO,
             Granularity.YYYY_MM_DD_THH_MM_SS_Z, adminMail);
         this.id.getDescriptionList().add(new OAIIdentifierDescription("sample.de", "sampleobject"));
         this.id.getDescriptionList().add(new FriendsDescription("www.spiegel.de", "www.golem.de"));
@@ -107,7 +107,7 @@ public class SimpleOAIAdapter implements OAIAdapter {
         });
         this.modsRecord.getHeader().getSetList().add(set1);
         this.deletedRecord = new Record("oai:sample.de:deletedrecord", DateUtils.parse("2009-11-11"),
-            Status.deleted);
+            Status.DELETED);
         this.recordList.add(this.modsRecord);
         this.recordList.add(this.deletedRecord);
     }

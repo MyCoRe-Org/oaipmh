@@ -53,6 +53,11 @@ public class DefaultResumptionToken extends SimpleResumptionToken {
         return completeListSize;
     }
 
+    /**
+     * Sets the size of the complete list.
+     *
+     * @param completeListSize size of the list
+     */
     public void setCompleteListSize(Integer completeListSize) {
         this.completeListSize = completeListSize;
     }
@@ -66,6 +71,11 @@ public class DefaultResumptionToken extends SimpleResumptionToken {
         return cursor;
     }
 
+    /**
+     * Sets the current cursor position.
+     *
+     * @param cursor the cursor position
+     */
     public void setCursor(Integer cursor) {
         this.cursor = cursor;
     }
@@ -79,6 +89,11 @@ public class DefaultResumptionToken extends SimpleResumptionToken {
         return expirationDate;
     }
 
+    /**
+     * Sets the expiration date for this resumption token.
+     *
+     * @param expirationDate the expiration date
+     */
     public void setExpirationDate(Instant expirationDate) {
         this.expirationDate = expirationDate;
     }

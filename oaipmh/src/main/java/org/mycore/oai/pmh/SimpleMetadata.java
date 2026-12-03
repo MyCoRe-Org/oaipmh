@@ -11,6 +11,11 @@ public class SimpleMetadata implements Metadata {
 
     private Element metadataElement;
 
+    /**
+     * Creates a new metadata instance.
+     *
+     * @param metadataElement the root element of the metadata
+     */
     public SimpleMetadata(Element metadataElement) {
         this.metadataElement = metadataElement;
     }
@@ -20,6 +25,11 @@ public class SimpleMetadata implements Metadata {
         return this.metadataElement;
     }
 
+    /**
+     * Sets the root element of the metadata.
+     *
+     * @param metadataElement the root element of the metadata
+     */
     public void setMetadataElement(Element metadataElement) {
         this.metadataElement = metadataElement;
     }

@@ -28,8 +28,16 @@ import org.mycore.oai.pmh.dataprovider.OAIRequest;
 import org.mycore.oai.pmh.jaxb.ListIdentifiersType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 
+/**
+ * Handles the OAI-PMH <code>ListIdentifiers</code> verb.
+ */
 public class ListIdentifiersHandler extends ListDataHandler {
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public ListIdentifiersHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

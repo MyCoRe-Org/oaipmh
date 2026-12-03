@@ -18,7 +18,7 @@
 
 package org.mycore.oai.pmh.dataprovider.impl;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import org.mycore.oai.pmh.Argument;
@@ -32,16 +32,23 @@ import org.mycore.oai.pmh.jaxb.GetRecordType;
 import org.mycore.oai.pmh.jaxb.OAIPMHtype;
 import org.mycore.oai.pmh.jaxb.RecordType;
 
+/**
+ * Handles the OAI-PMH <code>GetRecord</code> verb.
+ */
 public class GetRecordHandler extends JAXBVerbHandler {
 
-    private static Map<Argument, ArgumentType> ARGUMENT_MAP;
+    private static final Map<Argument, ArgumentType> ARGUMENT_MAP = new EnumMap<>(Argument.class);
 
     static {
-        ARGUMENT_MAP = new HashMap<>();
-        ARGUMENT_MAP.put(Argument.identifier, ArgumentType.required);
-        ARGUMENT_MAP.put(Argument.metadataPrefix, ArgumentType.required);
+        ARGUMENT_MAP.put(Argument.IDENTIFIER, ArgumentType.REQUIRED);
+        ARGUMENT_MAP.put(Argument.METADATA_PREFIX, ArgumentType.REQUIRED);
     }
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public GetRecordHandler(OAIAdapter oaiAdapter) {
         super(oaiAdapter);
     }

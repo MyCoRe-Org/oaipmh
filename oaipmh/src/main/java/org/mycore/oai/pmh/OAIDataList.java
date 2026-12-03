@@ -1,5 +1,6 @@
 package org.mycore.oai.pmh;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -13,8 +14,10 @@ import java.util.Optional;
  */
 public class OAIDataList<T> extends ArrayList<T> implements Cloneable {
 
-    private static final long serialVersionUID = 3081555510128912877L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
+    /** The resumption token of this list, <code>null</code> if the list is complete. */
     private ResumptionToken resumptionToken;
 
     /**
@@ -92,11 +95,9 @@ public class OAIDataList<T> extends ArrayList<T> implements Cloneable {
      * @return a clone of this <code>OAIDataList</code> instance
      */
     @Override
-    public Object clone() {
-        OAIDataList<T> copy = new OAIDataList<>();
-        copy.addAll(this);
-        copy.setResumptionToken(this.resumptionToken);
-        return copy;
+    @SuppressWarnings("unchecked")
+    public OAIDataList<T> clone() {
+        return (OAIDataList<T>) super.clone();
     }
 
 }

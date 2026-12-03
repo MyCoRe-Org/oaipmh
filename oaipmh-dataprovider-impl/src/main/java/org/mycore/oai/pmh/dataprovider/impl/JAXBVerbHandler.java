@@ -33,8 +33,16 @@ import org.mycore.oai.pmh.jaxb.OAIPMHtype;
  */
 public abstract class JAXBVerbHandler implements OAIVerbHandler<OAIPMHtype> {
 
+    /**
+     * The adapter which provides access to the repository content.
+     */
     protected OAIAdapter oaiAdapter;
 
+    /**
+     * Creates a new handler.
+     *
+     * @param oaiAdapter the adapter which provides access to the repository content
+     */
     public JAXBVerbHandler(OAIAdapter oaiAdapter) {
         this.oaiAdapter = oaiAdapter;
     }
@@ -44,8 +52,10 @@ public abstract class JAXBVerbHandler implements OAIVerbHandler<OAIPMHtype> {
      *
      * @param request the request to handle
      */
+    @Override
     public abstract OAIPMHtype handle(OAIRequest request) throws OAIException;
 
+    @Override
     public abstract Map<Argument, ArgumentType> getArgumentMap();
 
 }

@@ -7,7 +7,17 @@ package org.mycore.oai.pmh;
  */
 public enum Granularity {
 
-    YYYY_MM_DD, YYYY_MM_DD_THH_MM_SS_Z, AUTO;
+    /** Day granularity: <code>YYYY-MM-DD</code>. */
+    YYYY_MM_DD,
+
+    /** Seconds granularity: <code>YYYY-MM-DDThh:mm:ssZ</code>. */
+    YYYY_MM_DD_THH_MM_SS_Z,
+
+    /**
+     * Determines the granularity per date: day granularity if the time is midnight UTC,
+     * seconds granularity otherwise.
+     */
+    AUTO;
 
     @Override
     public String toString() {

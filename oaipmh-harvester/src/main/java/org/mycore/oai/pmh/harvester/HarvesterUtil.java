@@ -22,11 +22,13 @@ import org.mycore.oai.pmh.Set;
  *
  * @author Matthias Eichner
  */
-public abstract class HarvesterUtil {
+public final class HarvesterUtil {
 
     /**
      * Gets all records.
      *
+     * @param harvester
+     *            the harvester used to request the data provider
      * @param metadataPrefix
      *            (required) Specifies that records should be returned only if the metadata format matching
      *            the supplied metadataPrefix is available or, depending on the repository's support for deletions,
@@ -56,6 +58,8 @@ public abstract class HarvesterUtil {
     /**
      * Get all headers.
      *
+     * @param harvester
+     *            the harvester used to request the data provider
      * @param metadataPrefix
      *            (required) Specifies that headers should be returned only if the metadata format matching
      *            the supplied metadataPrefix is available or, depending on the repository's support for deletions,
@@ -85,6 +89,8 @@ public abstract class HarvesterUtil {
     /**
      * Get all sets
      *
+     * @param harvester
+     *            the harvester used to request the data provider
      * @return Stream of sets.
      *
      * @throws HarvestException
@@ -93,6 +99,9 @@ public abstract class HarvesterUtil {
     public static Stream<Set> streamSets(Harvester harvester) {
         SetsSupplier supplier = new SetsSupplier(harvester);
         return StreamSupport.stream(new OAISpliterator<>(supplier), false);
+    }
+
+    private HarvesterUtil() {
     }
 
     /**
@@ -118,7 +127,7 @@ public abstract class HarvesterUtil {
             if (dataList != null) {
                 if (dataList.isEmpty()) {
                     try {
-                        getNextChunk();
+                        loadNextChunk();
                     } catch (OAIException e) {
                         throw new HarvestException(e);
                     }
@@ -140,14 +149,14 @@ public abstract class HarvesterUtil {
                 // use an iterative and not recursive approach
                 while (dataList != null) {
                     dataList.forEach(action::accept);
-                    getNextChunk();
+                    loadNextChunk();
                 }
             } catch (OAIException exc) {
                 throw new HarvestException(exc);
             }
         }
 
-        private void getNextChunk() throws OAIException {
+        private void loadNextChunk() throws OAIException {
             dataList = dataList.isResumptionTokenSet() ? this.supplier.list(dataList.getResumptionToken()) : null;
         }
 
@@ -163,7 +172,7 @@ public abstract class HarvesterUtil {
 
         @Override
         public int characteristics() {
-            return Spliterator.ORDERED | Spliterator.IMMUTABLE | Spliterator.NONNULL;
+            return ORDERED | IMMUTABLE | NONNULL;
         }
 
     }
@@ -204,11 +213,13 @@ public abstract class HarvesterUtil {
             super(harvester, metadataPrefix, from, until, setSpec);
         }
 
+        @Override
         public OAIDataList<Record> list() throws BadArgumentException, CannotDisseminateFormatException,
             NoRecordsMatchException, NoSetHierarchyException, HarvestException {
             return this.harvester.listRecords(this.metadataPrefix, this.from, this.until, this.setSpec);
         }
 
+        @Override
         public OAIDataList<Record> list(ResumptionToken resumptionToken) throws BadResumptionTokenException {
             return this.harvester.listRecords(resumptionToken.getToken());
         }
@@ -222,11 +233,13 @@ public abstract class HarvesterUtil {
             super(harvester, metadataPrefix, from, until, setSpec);
         }
 
+        @Override
         public OAIDataList<Header> list() throws BadArgumentException, CannotDisseminateFormatException,
             NoRecordsMatchException, NoSetHierarchyException, HarvestException {
             return this.harvester.listIdentifiers(this.metadataPrefix, this.from, this.until, this.setSpec);
         }
 
+        @Override
         public OAIDataList<Header> list(ResumptionToken resumptionToken) throws BadResumptionTokenException {
             return this.harvester.listIdentifiers(resumptionToken.getToken());
         }

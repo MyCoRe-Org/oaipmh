@@ -34,6 +34,9 @@ import org.mycore.oai.pmh.DateUtils;
  */
 public class XMLSchemaDateTimeAdapter extends DateTimeAdapter {
 
+    /**
+     * Creates a new adapter.
+     */
     public XMLSchemaDateTimeAdapter() {
         super(DateUtils::parse, DateUtils::formatUTCSecond);
     }

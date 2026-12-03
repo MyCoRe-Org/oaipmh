@@ -32,6 +32,9 @@ import org.mycore.oai.pmh.DateUtils;
  */
 public class OAIUTCDateTimeAdapter extends DateTimeAdapter {
 
+    /**
+     * Creates a new adapter.
+     */
     public OAIUTCDateTimeAdapter() {
         super(DateUtils::parse, DateUtils::format);
     }

@@ -1,5 +1,7 @@
 package org.mycore.oai.pmh.harvester;
 
+import java.io.Serial;
+
 /**
  * General exception for harvesting.
  * 
@@ -7,6 +9,7 @@ package org.mycore.oai.pmh.harvester;
  */
 public class HarvestException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

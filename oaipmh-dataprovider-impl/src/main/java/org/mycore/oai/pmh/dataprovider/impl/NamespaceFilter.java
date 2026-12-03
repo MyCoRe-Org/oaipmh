@@ -37,7 +37,7 @@ import org.xml.sax.helpers.XMLFilterImpl;
  */
 public class NamespaceFilter extends XMLFilterImpl {
 
-    private static Logger LOGGER = LogManager.getLogger(NamespaceFilter.class);
+    private static final Logger LOGGER = LogManager.getLogger();
 
     private String xmlns = "";
 
@@ -54,7 +54,7 @@ public class NamespaceFilter extends XMLFilterImpl {
     @Override
     public void startPrefixMapping(String prefix, String uri) throws SAXException {
         LOGGER.debug("start prefix ({}): {} {}", xmlns, prefix, uri);
-        if (uri == null || uri.equals("")) {
+        if (uri == null || uri.isEmpty()) {
             return;
         }
         if (prefix == null || prefix.length() == 0) {
