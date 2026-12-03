@@ -53,6 +53,9 @@ public final class HarvesterBuilder {
      * @return new instance of <code>Harvester</code>
      */
     public static Harvester createNewInstance(String baseURL, HarvesterConfig config) {
+        if (baseURL == null) {
+            throw new HarvestException("baseURL must not be null");
+        }
         URL oaiURL;
         try {
             oaiURL = URI.create(baseURL).toURL();

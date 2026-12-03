@@ -2,16 +2,15 @@ package org.mycore.oai.pmh.harvester;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.InflaterInputStream;
-import java.util.zip.ZipInputStream;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -32,8 +31,6 @@ public class DataProviderConnection {
      */
     public enum Encoding {
 
-        /** Content compressed in ZIP format. */
-        COMPRESS("compress"),
         /** Content compressed in GZIP format. */
         GZIP("gzip"),
         /** Uncompressed content. */
@@ -274,11 +271,7 @@ public class DataProviderConnection {
         String contentEncoding = con.getHeaderField("Content-Encoding");
         try {
             InputStream in = con.getInputStream();
-            if (Encoding.COMPRESS.value().equals(contentEncoding)) {
-                ZipInputStream zis = new ZipInputStream(in);
-                zis.getNextEntry();
-                return zis;
-            } else if (Encoding.GZIP.value().equals(contentEncoding)) {
+            if (Encoding.GZIP.value().equals(contentEncoding)) {
                 return new GZIPInputStream(in);
             } else if (Encoding.DEFLATE.value().equals(contentEncoding)) {
                 return new InflaterInputStream(in);
@@ -325,10 +318,7 @@ public class DataProviderConnection {
      * @return <code>toencode</code> fully escaped using URL rules.
      */
     public static String encodeUrl(String url) {
-        try {
-            return URLEncoder.encode(url, "UTF-8");
-        } catch (UnsupportedEncodingException uee) {
-            throw new IllegalArgumentException(uee);
-        }
+        return URLEncoder.encode(url, StandardCharsets.UTF_8);
     }
+
 }

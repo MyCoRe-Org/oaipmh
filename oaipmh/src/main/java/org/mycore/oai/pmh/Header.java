@@ -57,11 +57,11 @@ public class Header {
         }
     }
 
-    private String id;
+    private final String id;
 
-    private Instant datestamp;
+    private final Instant datestamp;
 
-    private List<Set> setList;
+    private final List<Set> setList;
 
     private Status status;
 
@@ -150,8 +150,7 @@ public class Header {
 
     @Override
     public int hashCode() {
-        int statusCode = this.status != null ? this.status.hashCode() : 0;
-        return this.id.hashCode() + this.datestamp.hashCode() + statusCode;
+        return Objects.hash(this.id, this.datestamp, this.status);
     }
 
     @Override
